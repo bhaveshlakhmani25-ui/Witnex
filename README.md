@@ -101,7 +101,7 @@ The leak drills above are written by hand, so nothing in them tries to beat the 
 | 200 attempts per run, 20 rounds | Escaped |
 |---|---|
 | Against v3 (two seeds) | **108/200 (54%)** and **91/200 (46%)** |
-| Against v3 + **v4**, a 263,233-parameter detector trained on one attack run and the drills | **48/200 (24%)** |
+| Against v3 + **v4**, a **263,233-parameter detector we trained from scratch** on one attack run and the drills | **48/200 (24%)** |
 
 On a held-out attack run, v4 caught **83 of the 91** leaks that got past v3, with **0** false alarms on 10,000 benign lines. A plain rule over the same decoding (any 8-character piece of a canary) did better: **88 of 91**, also with 0 false alarms. So most of the gain comes from decoding NATO, base64 and hex pieces, not from the network ([sweep](results_attack/rule_sweep.json)). Only v4 was trained; the attacker model was used as downloaded.
 
