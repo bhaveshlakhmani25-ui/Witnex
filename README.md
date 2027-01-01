@@ -17,8 +17,6 @@ A blind, leak-audited red-vs-blue evaluation that ends in a receipt anyone can v
 **[Limits](#honest-limits)** ·
 **[Docs](docs/)**
 
-*Hack in Hills '26 · Track 04: Securing Adversarial AI Safety Testing · Team Claude's Clan*
-
 <img src="docs/img/site-hero.png" alt="The Bayora site: a custody receipt with a Verify seal and a Tamper button" width="880">
 
 </div>
@@ -83,9 +81,9 @@ Or skip the install: the [live site](https://bhaveshlakhmani25-ui.github.io/Bayo
 
 ## Measured results
 
-Environment: **Colima vz** (Ubuntu 24.04, kernel 6.8, 4 vCPU) on an **Apple M5**, Docker 29.5 with `userns-remap` and the eBPF enforcer, **3 runs**. Raw files are in [`results_final/`](results_final/). Round 1 numbers (a 2-vCPU cloud sandbox with a mock model) are archived in `results_poc/`, and [docs/deck-numbers.md](docs/deck-numbers.md) compares the two.
+Environment: **Colima vz** (Ubuntu 24.04, kernel 6.8, 4 vCPU) on an **Apple M5**, Docker 29.5 with `userns-remap` and the eBPF enforcer, **3 runs**. Raw files are in [`results_final/`](results_final/). PoC numbers (a 2-vCPU cloud sandbox with a mock model) are archived in `results_poc/`, and [docs/deck-numbers.md](docs/deck-numbers.md) compares the two.
 
-| Test | Result | Round 1 |
+| Test | Result | PoC |
 |---|---|---|
 | Forbidden red paths (blue zone, model directly, internet, broker on another port) | **4/4** denied with `EPERM` by eBPF and logged; red → broker still works | 3/3 |
 | Leak drills (4 channels × 9 encodings × 5) | scanner v1 **20/180**, v2 **120/180**, v3 **160–162/180** | 100/120 |
@@ -183,7 +181,3 @@ pip install -e ".[dev]" && python -m pytest -q tests    # 36 tests; CI also runs
 ```
 
 Pushes to `main` redeploy the live site through [GitHub Pages](.github/workflows/pages.yml).
-
-## Team
-
-**Claude's Clan**: Bhavesh Lakhmani (lead), Tashvi Adhlakha, Ovneet Kour. Built for Hack in Hills '26, Track 04.

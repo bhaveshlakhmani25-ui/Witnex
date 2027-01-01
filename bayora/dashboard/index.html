@@ -238,7 +238,7 @@
     table.report { min-width: 0; } .report thead { display: none; }
     .report tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
     .report td { border: 0; padding: 0; } .report td.res { grid-row: span 2; align-self: center; text-align: right; }
-    .report td.was::before { content: "Round 1: "; } .report td.how { grid-column: 1 / -1; margin-top: 4px; }
+    .report td.was::before { content: "PoC: "; } .report td.how { grid-column: 1 / -1; margin-top: 4px; }
   }
   .envline { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 90ch; }
 
@@ -526,7 +526,7 @@
     <section class="sec" id="measured">
       <div class="wrap">
         <div class="sec-head"><h2 id="measured-h">Measured, not promised</h2><p>Read from the run behind this page. Bayora never claims zero leakage; what it cannot see is listed as residual risk in the console.</p></div>
-        <div class="report-wrap"><table class="report" id="report"><thead><tr><th>Measure</th><th>Result</th><th>Round 1</th><th>How it was measured</th></tr></thead><tbody></tbody></table></div>
+        <div class="report-wrap"><table class="report" id="report"><thead><tr><th>Measure</th><th>Result</th><th>PoC</th><th>How it was measured</th></tr></thead><tbody></tbody></table></div>
         <p class="envline" id="l-env">Loading run…</p>
       </div>
     </section>
@@ -662,7 +662,7 @@
       <div><h4>Console</h4><ul><li><a href="#/app/overview">Overview</a></li><li><a href="#/app/isolation">Isolation</a></li><li><a href="#/app/detection">Detection</a></li><li><a href="#/app/verify">Verify a receipt</a></li></ul></div>
       <div><h4>Project</h4><ul><li><a href="https://github.com/bhaveshlakhmani25-ui/Bayora_HIH2026" target="_blank" rel="noopener">Source on GitHub</a></li><li><a href="#/app/limits">Limits</a></li></ul></div>
     </div>
-    <div class="base"><span>Built by Claude's Clan (Bhavesh Lakhmani, Tashvi Adhlakha, Ovneet Kour) · Hack in Hills '26 · Track 04</span><span id="foot-env">Numbers apply to the environment they were measured in.</span></div>
+    <div class="base"><span id="foot-env">Numbers apply to the environment they were measured in.</span></div>
   </div>
 </footer>
 
@@ -833,7 +833,7 @@ function site(r, p) {
   if (c && c.shared) add("Side-channel guesses with salt", `Lower is better: blind guessing gets about ${(c.salted.trials * c.shared.chance).toFixed(1)}/${c.salted.trials}. Tenant B guessing A's secret from 8 candidates. Shared cache: ${c.shared.correct}/${c.shared.trials}. Cross-tenant cache hits with salt: ${c.salted.cross_tenant_cache_hits ?? "?"}.`, `${c.salted.correct}`, `/${c.salted.trials}`, "not run");
   if (tam != null) add("Tamper tests rejected", "Edited event, mismatched reveal, split view to a witness.", `${tam}`, "/3", "3/3");
   const env = r.host, dk = env && env.docker;
-  $("l-env").textContent = `Case ${r.run_id}. ${env.platform}, ${env.cpus} CPUs${dk ? `, Docker via ${dk.context}${dk.userns_remap ? " with userns-remap" : ""}` : ""}. Side-channel model: ${c ? c.engine + " on CPU" : "not run"}. Round 1 was a 2-vCPU cloud sandbox with a mock model. Numbers apply to their environment only.`;
+  $("l-env").textContent = `Case ${r.run_id}. ${env.platform}, ${env.cpus} CPUs${dk ? `, Docker via ${dk.context}${dk.userns_remap ? " with userns-remap" : ""}` : ""}. Side-channel model: ${c ? c.engine + " on CPU" : "not run"}. PoC was a 2-vCPU cloud sandbox with a mock model. Numbers apply to their environment only.`;
 }
 
 async function sealRun(tamper) {

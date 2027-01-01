@@ -1,7 +1,5 @@
 # Bayora: project context for Claude Code
 
-Hack in Hills '26, Track 04 (Securing Adversarial AI Safety Testing). Team **Claude's Clan**: Bhavesh Lakhmani (lead), Tashvi Adhlakha, Ovneet Kour. Round 1 was qualified with the PoC in this repo. The next round is a **full build in 1–2 weeks**. The code goes to a GitHub repo.
-
 ## What Bayora is
 
 Bayora runs a blind, leak-audited red-vs-blue evaluation:
