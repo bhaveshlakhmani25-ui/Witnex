@@ -1,0 +1,2 @@
+# One witness on this Mac, one on a Vercel Sandbox VM in Mumbai (bom1).
+witnesses: [http://127.0.0.1:8801, https://sb-5l0lox9nm0bv.vercel.run]

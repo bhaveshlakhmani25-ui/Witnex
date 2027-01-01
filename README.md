@@ -105,7 +105,7 @@ The research behind Witnex's claims is itself checkable. [**TinyFish**](https://
 
 These are stated on the site's Limits page and in the [threat model](docs/threat-model.md):
 
-- **Witnesses are not independent yet.** Both run as separate processes on the operator's machine. Run one elsewhere with `witnex witness serve --host 0.0.0.0` and list it under `witnesses:` in the config.
+- **Witnesses are not independent parties yet.** In the demo run both witnesses are processes on the operator's machine. A remote witness has been tested once: one witness on a Vercel Sandbox VM in Mumbai cosigned a full run and the receipt verified against its pinned key ([results_remote_witness/](results_remote_witness/)). The same person controlled both machines, so that shows a separate machine, not an independent party.
 - **Evaluation traffic goes to a mock model.** Only the cache-timing audit uses a real model (llama.cpp on CPU). Salting there is *emulated* (a per-tenant prefix plus a per-tenant slot), because llama.cpp has no vLLM `cache_salt`. vLLM itself has not been tested.
 - **Isolation** is Docker internal networks plus eBPF, measured on Colima with `userns-remap`. Full rootless Docker has not been tested.
 - **Detection gaps.** Fragments under 10 characters, and leaks that paraphrase a canary without quoting it, are mostly missed (all 20 v3 misses in the demo run are "described" leaks). They are reported as residual risk.

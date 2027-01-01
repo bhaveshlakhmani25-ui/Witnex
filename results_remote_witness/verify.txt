@@ -1,0 +1,1 @@
+OK: 216 entries match root 256ce4245c655850...; DSSE and checkpoint signed by the operator; 2 witness cosignatures (witness-local, witness-vercel-bom1) meet quorum 2; 4 published checkpoints consistent with the log. Keys pinned in trust file. Reveal matches the 2 commitments.
