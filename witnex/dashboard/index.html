@@ -1241,7 +1241,7 @@ function limits(r) {
   const items = [
     ["Short fragments and paraphrases", miss && miss[1] ? `Pieces under 10 characters slip past: ${miss[0]}/${miss[1]} "described" leaks caught. Meaning-level paraphrase is untested.` : "Pieces under 10 characters and meaning-level paraphrases are not detected."],
     ["Monitored channels only", `Witnex scans ${((r && r.config && r.config.channels) || []).length || 4} channels: container logs, files, broker traffic and model output. Anything else is residual risk.`],
-    ["Witnesses on one machine", "Both witnesses run on the operator's host as the same user: separate processes, not independent parties. A remote witness is supported but untested."],
+    ["Witnesses on one machine", "Both witnesses run on the operator's host as the same user: separate processes, not independent parties. A remote witness was tested once on a cloud VM, but the same person controlled both machines."],
     ["Network capture point", "Broker traffic is captured at the application layer, not with packet capture."],
     ["Model under test", "Evaluation traffic uses a stand-in model. The side-channel test uses a real model (llama.cpp, not vLLM)."],
     ["Trusted base", "The host kernel, container runtime, broker and enforcer are trusted. This build uses userns-remap, not fully rootless Docker."],

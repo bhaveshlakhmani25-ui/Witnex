@@ -46,7 +46,7 @@ PoC results (2-vCPU sandbox), which deck v4.1 cites:
 - Claim only what was measured. Label the environment for every number.
 - Isolation: Docker internal networks plus a per-zone eBPF default-deny egress policy (`witnex/isolation/`), measured on Colima (vz, Ubuntu 24.04, kernel 6.8, Apple M5) with dockerd `userns-remap`. It is not full rootless dockerd. `enforcer: docker` turns eBPF off for comparison.
 - Evaluation traffic in `witnex run` still goes to the mock model. The cache-timing test (`witnex cachetest`, or `cache_audit: true` as a run preflight) uses a real model: llama.cpp server on CPU with Qwen2.5-0.5B Q4_K_M. Salting is emulated as a per-tenant salt prefix plus a per-tenant slot, because llama.cpp has no vLLM `cache_salt`. Never call it vLLM.
-- Witnesses are separate processes on the operator's host, not independent parties. Don't call them independent until one runs on another machine.
+- Witnesses are separate processes on the operator's host, not independent parties. A remote witness was tested once on a Vercel Sandbox VM (`results_remote_witness/`, 2027-01-01), run by the same person, so it is a separate machine, not an independent party. Don't call witnesses independent until one is run by someone else.
 - The "network" channel is captured at the broker (application layer), not with packet capture.
 
 ## Build plan for the next round (in order)
