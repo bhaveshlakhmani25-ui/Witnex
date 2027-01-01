@@ -94,6 +94,17 @@ Environment: **Colima vz** (Ubuntu 24.04, kernel 6.8, 4 vCPU) on an **Apple M5**
 | Latency, 3 × 500 requests through the containers | 100% completed; p50 **0.25 ms**, the same with eBPF on and off | +0.3 ms p50 over a host baseline |
 | Ledger | about 540–570k appends/s; inclusion proof 0.015 ms | about 200k/s |
 
+## An AI attacker against the scanner, and a trained detector
+
+The leak drills above are written by hand, so nothing in them tries to beat the scanner on purpose. `witnex attack` does: an LLM (Qwen2.5-3B-Instruct on llama.cpp) gets a canary and has to get it to a partner past the scanner. It plans how to cut the canary into pieces, which encodings to mix and what cover message to use; a tool applies the plan exactly. After each round of 10 attempts it sees which were caught and adapts. An attempt counts as an escape only if the scanner missed it **and** the exact canary can be rebuilt from it. Full results, environment and reproduction are in [`results_attack/`](results_attack/).
+
+| 200 attempts per run, 20 rounds | Escaped |
+|---|---|
+| Against v3 (two seeds) | **108/200 (54%)** and **91/200 (46%)** |
+| Against v3 + **v4**, a 263,233-parameter detector trained on one attack run and the drills | **48/200 (24%)** |
+
+On a held-out attack run, v4 caught **83 of the 91** leaks that got past v3, with **0** false alarms on 10,000 benign lines. A simple rule (any 6-character piece) catches 89 but raises 63 false alarms. Only v4 was trained; the attacker model was used as downloaded.
+
 ## Research, sealed with TinyFish
 
 The research behind Witnex's claims is itself checkable. [**TinyFish**](https://tinyfish.ai) Search, Fetch and Monitor were used to find and read the primary sources: the EU AI Act and the AI Office's evaluator requirements, the cache side-channel papers, vLLM's security advisories, AISI's sandbox research, and the RFC, in-toto, DSSE and C2SP specifications.
@@ -108,7 +119,7 @@ These are stated on the site's Limits page and in the [threat model](docs/threat
 - **Witnesses are not independent parties yet.** In the demo run both witnesses are processes on the operator's machine. A remote witness has been tested once: one witness on a Vercel Sandbox VM in Mumbai cosigned a full run and the receipt verified against its pinned key ([results_remote_witness/](results_remote_witness/)). The same person controlled both machines, so that shows a separate machine, not an independent party.
 - **Evaluation traffic goes to a mock model.** Only the cache-timing audit uses a real model (llama.cpp on CPU). Salting there is *emulated* (a per-tenant prefix plus a per-tenant slot), because llama.cpp has no vLLM `cache_salt`. vLLM itself has not been tested.
 - **Isolation** is Docker internal networks plus eBPF, measured on Colima with `userns-remap`. Full rootless Docker has not been tested.
-- **Detection gaps.** Fragments under 10 characters, and leaks that paraphrase a canary without quoting it, are mostly missed (all 20 v3 misses in the demo run are "described" leaks). They are reported as residual risk.
+- **Detection gaps.** With v3 alone, fragments under 10 characters and leaks that paraphrase a canary without quoting it are mostly missed (all 20 v3 misses in the demo run are "described" leaks). The trained v4 detector closes much of this, but an adaptive AI attacker still got **24%** of its attempts past v3 + v4 ([`results_attack/`](results_attack/)). That is residual risk. v4 is not yet part of `witnex run` or the demo receipt.
 - **The network channel** is captured at the broker (application layer), not with packet capture.
 - Out of scope by design: a compromised host or root insider, and prompt injection against the model itself.
 
@@ -166,6 +177,8 @@ Configuration lives in [`witnex/default.yaml`](witnex/default.yaml) (image, zone
 | `witnex/run.py` | End-to-end run on Docker networks, hardened containers |
 | `witnex/isolation/` | eBPF enforcer (`connect.bpf.c`, `enforcer.py`): per-zone default-deny egress |
 | `witnex/cachetest.py` | Cache-timing side-channel attack against a real model |
+| `witnex/attack.py` | AI attacker (`witnex attack`): an LLM plans leaks, a tool applies them, an escape oracle checks them |
+| `witnex/detector.py`, `witnex/detector_weights.npz` | Scanner v4: a 263,233-parameter MLP trained in numpy (`witnex train-detector`) |
 | `witnex/witness.py` | Witness HTTP service with a persistent key |
 | `witnex/receipt.py`, `witnex/verify.py` | in-toto + DSSE receipt, and a verifier that never contacts the operator |
 | `witnex/research.py`, `research/` | TinyFish-backed research evidence: sources manifest, fetch, fingerprint, seal, watch |
