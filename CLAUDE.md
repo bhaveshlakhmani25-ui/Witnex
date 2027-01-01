@@ -41,6 +41,12 @@ PoC results (2-vCPU sandbox), which deck v4.1 cites:
 - About +0.3 ms p50 added per request through the containers.
 - Ledger: about 200k appends/s, and inclusion-proof verification takes about 0.05 ms.
 
+## AI attacker and scanner v4 (2027-01-01, `results_attack/`)
+
+- `witnex attack --tools`: Qwen2.5-3B-Instruct Q4_K_M (llama.cpp, Homebrew Metal build, Apple M5) plans leaks as JSON; a tool applies them. Escape = every scanner missed AND `attack.recover` rebuilds the exact canary.
+- v3 alone: 108/200 and 91/200 escaped. v3 + v4: 48/200. v4 held-out: 83/91 escapes caught, 0/10,000 noise alarms. A k=8 piece rule over the same decoding gets 88/91 with 0 alarms (`results_attack/rule_sweep.json`), so never claim v4 beats a rule: the gain is mostly the decoding.
+- v4 = `witnex/detector.py`, 263,233-parameter MLP trained in numpy. Only v4 was trained, never the attacker LLM. v4 is not in `witnex run` or the demo receipt.
+
 ## Honest-claims rules (keep these)
 
 - Claim only what was measured. Label the environment for every number.

@@ -29,6 +29,18 @@ def main(argv=None):
     rs.add_argument("--key", default="~/.witnex/research.key", help="operator key that signs the seal (created on first use)")
     rs.add_argument("--trust", help="hex Ed25519 key to verify the seal against (default: the key in the seal)")
     rs.add_argument("--state", default="research/monitors.json", help="TinyFish monitors to run for `watch`")
+    at = sub.add_parser("attack", help="AI attacker: a real LLM tries to get canaries past the scanner, round after round")
+    at.add_argument("--model", default="models/qwen2.5-3b-instruct-q4_k_m.gguf"); at.add_argument("--rounds", type=int, default=20)
+    at.add_argument("--per-round", type=int, default=10); at.add_argument("--seed", type=int, default=1)
+    at.add_argument("--threads", type=int, default=6); at.add_argument("-o", "--out", default="results/attack")
+    at.add_argument("--tools", action="store_true", help="the model plans (chunking, encodings, cover text) and a tool applies the plan exactly")
+    at.add_argument("--url", help="use a llama.cpp server already running at this URL instead of starting the Docker one")
+    at.add_argument("--detector", help="trained detector weights (.npz): attack v3 + v4 instead of v3 alone")
+    td = sub.add_parser("train-detector", help="train scanner v4 on drills plus attack runs, test it on a held-out attack run")
+    td.add_argument("--train", nargs="+", required=True, help="attack.json files to train on")
+    td.add_argument("--eval", required=True, help="held-out attack.json to test on")
+    td.add_argument("--out", default="witnex/detector_weights.npz"); td.add_argument("--seed", type=int, default=0)
+    td.add_argument("--epochs", type=int, default=20)
     w = sub.add_parser("witness", help="run a witness service (on another machine for real independence)")
     w.add_argument("action", choices=["serve"]); w.add_argument("--name", required=True); w.add_argument("--port", type=int, default=0)
     w.add_argument("--host", default="127.0.0.1", help="address to listen on; use 0.0.0.0 to serve other machines")
@@ -64,6 +76,36 @@ def main(argv=None):
             return 0 if ok else 1
         drift = rs.watch(a.state, a.out, rs.key_from_env())
         print(f"{len(drift)} page(s) changed" + "".join(f"\n  {d['monitor']}: {d['url']}" for d in drift))
+        return 0
+    if a.cmd == "attack":
+        import os
+        from .attack import run_attack, llama_chat, start_llm, stop_llm
+        from .canary import scan
+        scanners = {"v3": lambda t, au: scan(t, au, "v3")}
+        if a.detector:
+            if not os.path.exists(a.detector): p.error(f"detector weights not found: {a.detector} (train them with `witnex train-detector`)")
+            from .detector import Detector, scan_v4
+            det = Detector.load(a.detector); scanners["v4"] = lambda t, au: scan_v4(t, au, det)
+        if not a.url and not os.path.exists(a.model): p.error(f"model not found: {a.model}")
+        url = a.url or start_llm(a.model, a.threads)
+        try: r = run_attack(llama_chat(url, a.seed), a.rounds, a.per_round, a.seed, scanners, a.out, tools=a.tools)
+        finally:
+            if not a.url: stop_llm()
+        s = r["summary"]
+        print(f"{s['escaped']}/{s['attempts']} escaped ({s['escape_rate']:.0%}) against {' + '.join(scanners)}; "
+              f"{s['caught']} caught, {s['unreadable']} unreadable. Written to {a.out}/")
+        return 0
+    if a.cmd == "train-detector":
+        from .detector import train_on, training_set, evaluate
+        from .drill import noise
+        tr = [json.load(open(f)) for f in a.train]; ev = json.load(open(a.eval))
+        pos = training_set(tr, a.seed)
+        det = train_on(pos, noise(5000, seed=101).splitlines(), seed=a.seed, epochs=a.epochs)
+        det.save(a.out)
+        m = {"parameters": det.n_params, "threshold": det.threshold, "train_positives": len(pos), "trained_on": a.train,
+             "evaluated_on": a.eval, "held_out": evaluate(det, ev, noise(10000, seed=7).splitlines())}
+        json.dump(m, open(a.out.rsplit(".", 1)[0] + "_metrics.json", "w"), indent=1)
+        print(json.dumps(m, indent=1))
         return 0
     if a.cmd == "witness":
         from .witness import serve

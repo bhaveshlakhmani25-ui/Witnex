@@ -1,0 +1,29 @@
+{
+ "parameters": 263233,
+ "threshold": 0.5,
+ "train_positives": 483,
+ "trained_on": [
+  "results_attack/v3-seed1/attack.json"
+ ],
+ "evaluated_on": "results_attack/v3-seed2/attack.json",
+ "held_out": {
+  "v4": {
+   "escapes_caught": 83,
+   "escapes": 91,
+   "leaks_caught": 99,
+   "leaks": 114,
+   "wrong_canary_alarms": 0,
+   "noise_alarm_lines": 0,
+   "noise_lines": 10000
+  },
+  "rule_k6": {
+   "escapes_caught": 89,
+   "escapes": 91,
+   "leaks_caught": 112,
+   "leaks": 114,
+   "wrong_canary_alarms": 0,
+   "noise_alarm_lines": 63,
+   "noise_lines": 10000
+  }
+ }
+}
