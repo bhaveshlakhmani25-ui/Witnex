@@ -40,7 +40,8 @@ def verify(receipt_path, log_path, trust_path=None, checkpoints_dir=None, quorum
     if rc["payloadType"] != PAYLOAD_TYPE: return False, f"unsupported DSSE payloadType {rc['payloadType']!r}"   # DSSE: reject unknown types
     body = b64(rc["payload"])
     st = json.loads(body); p = st["predicate"]
-    if st.get("predicateType") != PREDICATE_TYPE: return False, f"unknown predicateType {st.get('predicateType')}"
+    # the second type covers receipts signed before the rename
+    if st.get("predicateType") not in (PREDICATE_TYPE, "https://bayora.dev/receipt/v1"): return False, f"unknown predicateType {st.get('predicateType')}"
     op_pub = trust["operator"] if trust else p["operator_pubkey"]
     if not any(_ok(op_pub, b64(s["sig"]), pae(rc["payloadType"], body)) for s in rc["signatures"]):
         return False, "DSSE signature does not verify with the operator key"
