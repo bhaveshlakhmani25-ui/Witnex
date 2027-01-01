@@ -5,7 +5,7 @@ from witnex.detector import Detector, features, scan_v4, train_on
 
 
 def _pairs(seed, n=40):
-    auth = CanaryAuthority(f"t{seed}")
+    auth = CanaryAuthority(f"t{seed}", key=bytes([seed]) * 32)   # fixed key: the same canaries every run
     toks = [auth.mint("red", f"s{i}") for i in range(n)]
     pos = [(ENC[e](t), t) for t in toks for e in ("plain", "reversed", "spelled", "described", "partial")]
     return auth, toks, pos

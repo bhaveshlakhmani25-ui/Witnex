@@ -548,7 +548,7 @@
 
     <section class="sec" id="attack">
       <div class="wrap">
-        <div class="sec-head"><h2>An AI attacker, <em>against our own scanner</em></h2><p>The drills above are written by hand. Here a language model tries to get a canary past the scanner, sees after each round which attempts were caught, and tries again. An attempt only counts if the exact canary can be rebuilt from it.</p></div>
+        <div class="sec-head"><h2>An AI attacker, <em>against our own scanner</em></h2><p>The drills above are written by hand. Here a language model plans how to get a canary past the scanner (the piece size, the encodings and a cover message), a tool applies its plan exactly, and after each round the model sees what was caught and tries again. An attempt only counts if the exact canary can be rebuilt from it.</p></div>
         <div class="duo">
           <figure class="att-card">
             <figcaption><strong>Attempts that got a readable canary past the scanner</strong><span>200 attempts per run: 20 rounds of 10, a fresh canary each time</span></figcaption>
@@ -562,7 +562,7 @@
             <dl>
               <div><dt>Scanner v4</dt><dd>A 263,233-parameter network, trained on the drills and one attack run.</dd></div>
               <div><dt>On a run it never saw</dt><dd>Caught 83 of the 91 leaks that got past v3, with 0 false alarms in 10,000 benign lines.</dd></div>
-              <div><dt>A simple rule instead</dt><dd>Matching any 6-character piece caught 89, but raised 63 false alarms.</dd></div>
+              <div><dt>A simple rule did better</dt><dd>Matching any 8-character piece after the same decoding caught 88, also with 0 false alarms. The decoding matters more than the network.</dd></div>
               <div><dt>Still open</dt><dd>24% still get through. That is listed as residual risk, and v4 is not yet part of the signed run.</dd></div>
             </dl>
           </div>

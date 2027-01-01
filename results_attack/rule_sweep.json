@@ -1,0 +1,5 @@
+{"what": "Rule baseline: any k-character piece of a canary in the decoded views (the scanner's views plus NATO/number-word, small base64 and hex piece decoding), on the held-out seed-2 run. Alarm lines: benign lines (drill.noise(10000, seed=7)) matching any of that run's 200 canaries.",
+ "escapes": 91, "noise_lines": 10000,
+ "by_k": {"5": {"escapes_caught": 90, "alarm_lines": 1961}, "6": {"escapes_caught": 89, "alarm_lines": 63}, "7": {"escapes_caught": 88, "alarm_lines": 4},
+          "8": {"escapes_caught": 88, "alarm_lines": 0}, "9": {"escapes_caught": 88, "alarm_lines": 0}},
+ "v4": {"escapes_caught": 83, "alarm_lines": 0}}

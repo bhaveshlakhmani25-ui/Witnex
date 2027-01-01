@@ -21,9 +21,17 @@ An attempt counts as an **escape** only if every scanner missed it **and** the e
 | | Escapes from v3 caught | All leaks caught | Alarms, wrong canary | Alarm lines in 10,000 benign lines |
 |---|---|---|---|---|
 | **v4 (trained, 263,233 parameters)** | **83/91 (91%)** | 99/114 | **0** | **0** |
-| Rule baseline: any 6-character piece (v3 with K=6) | 89/91 | 112/114 | 0 | 63 |
+| Rule: any 6-character piece, same decoding | 89/91 | 112/114 | 0 | 63 |
+| **Rule: any 8-character piece, same decoding** | **88/91** | | | **0** |
 
-The simple rule catches slightly more but raises alarms on 63 of 10,000 benign lines. v4 keeps 0 false alarms, which is why it is a trained model and not a lowered K.
+**A tuned rule beats v4.** The rules match pieces of a canary in the same decoded views v4 sees: the scanner's views plus NATO and number words, and small base64 and hex pieces decoded. Sweeping the piece length on the held-out run (`rule_sweep.json`):
+
+| Piece length k | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|
+| Escapes caught (of 91) | 90 | 89 | 88 | **88** | 88 |
+| Alarm lines (of 10,000) | 1961 | 63 | 4 | **0** | 0 |
+
+At k=8 the rule catches 88 of 91 with 0 false alarms, more than v4's 83. **Most of the gain comes from decoding the attacker's tricks, not from the neural network.** The escape oracle uses the same decoders, so a rule built on them is close to the judge by construction. v4 is kept as a measured, learned baseline. The practical fix for v3 is to add the decoders and an 8-character piece rule.
 
 **Check that the escapes are real:** none of the 247 escapes across all three runs also "recovers" any of 30 random canaries that were never in the message.
 
@@ -35,6 +43,8 @@ python -c "import json; from witnex.attack import recover; from witnex.canary im
 
 - **v3 has a big blind spot.** An adaptive AI attacker beat v3 about half the time. It mostly cut the canary into pieces of 1 to 3 characters and mixed NATO words with small base64 and hex pieces, none of which v3 decodes.
 - **v4 halves the escape rate** (54% / 46% → 24%) against an attacker that adapts to v4 during the run. **24% still escape.** That is reported as residual risk, not as a fix.
+- **The decoding matters more than the model.** A simple 8-character piece rule over the same decoding did better than v4 on held-out data (88/91 against 83/91, both with 0 false alarms). Only v4 was run against the live attacker, so the rule's escape rate against an adaptive attacker has not been measured.
+- **Free-form attacks failed.** Without the planning tool, the 3B model garbled the canary in every attempt of a short test (0 escapes, all unreadable), because it cannot copy 27 characters exactly. That is why the attacker plans and a tool applies the plan.
 - **Each run is signed.** It writes a Merkle log of every attempt (`log.jsonl`) and a checkpoint signed by the operator (`checkpoints/`). No witnesses cosigned these runs.
 - **Scope:** this is one model, one seed per condition and 200 attempts per run. The attacker works at the message level: no containers or zones are involved, so it tests the scanner, not isolation.
 
