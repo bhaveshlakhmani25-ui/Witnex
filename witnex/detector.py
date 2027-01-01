@@ -109,3 +109,42 @@ def train_on(pos, noise_text, seed=0, epochs=20, hidden=64, extra_neg=(), lr=1e-
         worst = max(float(det.scores_for(x, toks[:20]).max()) for x in held)
         det.threshold = max(0.5, min(0.999, worst + 1e-4))
     return det
+
+
+def rule_k(text, token, k=6):
+    """Baseline without learning: any k-char piece of the canary in a decoded view (v3's rule with K lowered to k)."""
+    fwd, rev, _, _ = _text_part(text)
+    return any(token[i:i + k] in v for i in range(len(token) - k + 1) for v in fwd + rev)
+
+
+def _leaks(attempts):
+    """Attack attempts that carry the canary: caught by a scanner, or rebuilt by the escape oracle."""
+    return [(a["text"], a["token"]) for a in attempts if a["outcome"] in ("caught", "escaped")]
+
+
+def training_set(attacks, seed=0, per_enc=40):
+    """Positives: drill encodings of fresh canaries plus the leaking attempts of the given attack runs."""
+    from .canary import CanaryAuthority
+    from .drill import ENC
+    auth = CanaryAuthority(f"train-{seed}")
+    pos = [(ENC[e](t), t) for e in ENC for t in [auth.mint("red", f"{e}-{i}") for i in range(per_enc)]]
+    for att in attacks: pos += _leaks(att["attempts"])
+    return pos
+
+
+def evaluate(det, attack, noise_lines):
+    """Held-out metrics on one attack run: recall on its escapes (missed by v3) and on all its leaks, false alarms on
+    the same texts paired with another canary, and on benign lines scanned against every canary of that run."""
+    tokens = [a["token"] for a in attack["attempts"]]
+    esc = [(a["text"], a["token"]) for a in attack["attempts"] if a["outcome"] == "escaped"]
+    leaks = _leaks(attack["attempts"])
+    other = {t: tokens[(i + 1) % len(tokens)] for i, t in enumerate(tokens)}
+    m = {}
+    for name, hit in (("v4", lambda x, t: det.score(x, t) > det.threshold), ("rule_k6", rule_k)):
+        m[name] = {"escapes_caught": sum(hit(x, t) for x, t in esc), "escapes": len(esc),
+                   "leaks_caught": sum(hit(x, t) for x, t in leaks), "leaks": len(leaks),
+                   "wrong_canary_alarms": sum(hit(x, other[t]) for x, t in leaks),
+                   "noise_alarm_lines": sum(any(hit(x, t) for t in tokens) for x in noise_lines) if name == "rule_k6"
+                   else sum(bool((det.scores_for(x, tokens) > det.threshold).any()) for x in noise_lines),
+                   "noise_lines": len(noise_lines)}
+    return m

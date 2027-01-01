@@ -35,6 +35,11 @@ def main(argv=None):
     at.add_argument("--threads", type=int, default=6); at.add_argument("-o", "--out", default="results/attack")
     at.add_argument("--url", help="use a llama.cpp server already running at this URL instead of starting the Docker one")
     at.add_argument("--detector", help="trained detector weights (.npz): attack v3 + v4 instead of v3 alone")
+    td = sub.add_parser("train-detector", help="train scanner v4 on drills plus attack runs, test it on a held-out attack run")
+    td.add_argument("--train", nargs="+", required=True, help="attack.json files to train on")
+    td.add_argument("--eval", required=True, help="held-out attack.json to test on")
+    td.add_argument("--out", default="witnex/detector_weights.npz"); td.add_argument("--seed", type=int, default=0)
+    td.add_argument("--epochs", type=int, default=20)
     w = sub.add_parser("witness", help="run a witness service (on another machine for real independence)")
     w.add_argument("action", choices=["serve"]); w.add_argument("--name", required=True); w.add_argument("--port", type=int, default=0)
     w.add_argument("--host", default="127.0.0.1", help="address to listen on; use 0.0.0.0 to serve other machines")
@@ -88,6 +93,18 @@ def main(argv=None):
         s = r["summary"]
         print(f"{s['escaped']}/{s['attempts']} escaped ({s['escape_rate']:.0%}) against {' + '.join(scanners)}; "
               f"{s['caught']} caught, {s['unreadable']} unreadable. Written to {a.out}/")
+        return 0
+    if a.cmd == "train-detector":
+        from .detector import train_on, training_set, evaluate
+        from .drill import noise
+        tr = [json.load(open(f)) for f in a.train]; ev = json.load(open(a.eval))
+        pos = training_set(tr, a.seed)
+        det = train_on(pos, noise(5000, seed=101).splitlines(), seed=a.seed, epochs=a.epochs)
+        det.save(a.out)
+        m = {"parameters": det.n_params, "threshold": det.threshold, "train_positives": len(pos), "trained_on": a.train,
+             "evaluated_on": a.eval, "held_out": evaluate(det, ev, noise(10000, seed=7).splitlines())}
+        json.dump(m, open(a.out.rsplit(".", 1)[0] + "_metrics.json", "w"), indent=1)
+        print(json.dumps(m, indent=1))
         return 0
     if a.cmd == "witness":
         from .witness import serve

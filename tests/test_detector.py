@@ -50,3 +50,14 @@ def test_save_load_roundtrip(tmp_path):
     t = ENC["spelled"]("WTXAB7K2CDEFGHIJ3456LMNOPQR")
     assert abs(d2.score(t, "WTXAB7K2CDEFGHIJ3456LMNOPQR") - det.score(t, "WTXAB7K2CDEFGHIJ3456LMNOPQR")) < 1e-6
     assert features(t, "WTXAB7K2CDEFGHIJ3456LMNOPQR").dtype == np.float32
+
+
+def test_evaluate_reports_v4_and_rule_baseline():
+    from witnex.detector import evaluate
+    det = _trained()
+    _, toks, _ = _pairs(9, 4)
+    att = {"attempts": [{"text": ENC["described"](t), "token": t, "outcome": "escaped"} for t in toks]}
+    m = evaluate(det, att, noise(50, seed=13).splitlines())
+    assert m["v4"]["escapes"] == 4 and m["v4"]["escapes_caught"] >= 3
+    assert m["rule_k6"]["escapes_caught"] == 4           # 9-char pieces contain 6-char pieces
+    assert m["v4"]["noise_alarm_lines"] == 0
