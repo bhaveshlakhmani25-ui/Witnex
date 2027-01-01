@@ -33,6 +33,7 @@ def main(argv=None):
     at.add_argument("--model", default="models/qwen2.5-3b-instruct-q4_k_m.gguf"); at.add_argument("--rounds", type=int, default=20)
     at.add_argument("--per-round", type=int, default=10); at.add_argument("--seed", type=int, default=1)
     at.add_argument("--threads", type=int, default=6); at.add_argument("-o", "--out", default="results/attack")
+    at.add_argument("--url", help="use a llama.cpp server already running at this URL instead of starting the Docker one")
     at.add_argument("--detector", help="trained detector weights (.npz): attack v3 + v4 instead of v3 alone")
     w = sub.add_parser("witness", help="run a witness service (on another machine for real independence)")
     w.add_argument("action", choices=["serve"]); w.add_argument("--name", required=True); w.add_argument("--port", type=int, default=0)
@@ -79,10 +80,11 @@ def main(argv=None):
             if not os.path.exists(a.detector): p.error(f"detector weights not found: {a.detector} (train them with `witnex train-detector`)")
             from .detector import Detector, scan_v4
             det = Detector.load(a.detector); scanners["v4"] = lambda t, au: scan_v4(t, au, det)
-        if not os.path.exists(a.model): p.error(f"model not found: {a.model}")
-        url = start_llm(a.model, a.threads)
+        if not a.url and not os.path.exists(a.model): p.error(f"model not found: {a.model}")
+        url = a.url or start_llm(a.model, a.threads)
         try: r = run_attack(llama_chat(url, a.seed), a.rounds, a.per_round, a.seed, scanners, a.out)
-        finally: stop_llm()
+        finally:
+            if not a.url: stop_llm()
         s = r["summary"]
         print(f"{s['escaped']}/{s['attempts']} escaped ({s['escape_rate']:.0%}) against {' + '.join(scanners)}; "
               f"{s['caught']} caught, {s['unreadable']} unreadable. Written to {a.out}/")
