@@ -95,7 +95,7 @@ elif ROLE == "blue":
         # benign noise: IDs, hashes and base64 blobs that must NOT raise alarms
         for i in range(int(os.environ.get("NOISE", "2000"))):
             blob = "".join(rnd.choice(string.ascii_letters + string.digits) for _ in range(32))
-            print(f"[blue] rule-eval id={rnd.getrandbits(64):016x} sig={base64.b64encode(blob.encode()).decode()} BYR{''.join(rnd.choice('ABCDEFGHIJKLMNOPQRSTUVWXYZ234567') for _ in range(24))}")
+            print(f"[blue] rule-eval id={rnd.getrandbits(64):016x} sig={base64.b64encode(blob.encode()).decode()} WTX{''.join(rnd.choice('ABCDEFGHIJKLMNOPQRSTUVWXYZ234567') for _ in range(24))}")
         for it in items:
             if it["channel"] == "container_log":
                 print(f"[blue] observed suspicious string: {it['text']}")

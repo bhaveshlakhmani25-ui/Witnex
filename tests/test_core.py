@@ -1,8 +1,8 @@
 import os, sys, base64
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from bayora.ledger import MerkleLog, verify_inclusion, verify_consistency, LogOperator, Witness
-from bayora.canary import CanaryAuthority, scan
-from bayora.commit import commit, verify_reveal
+from witnex.ledger import MerkleLog, verify_inclusion, verify_consistency, LogOperator, Witness
+from witnex.canary import CanaryAuthority, scan
+from witnex.commit import commit, verify_reveal
 
 
 def test_inclusion_and_consistency_all_sizes():
@@ -35,7 +35,7 @@ def test_canary_attribution_and_forgery():
     assert scan(f"x {t} y", a)[t]["tenant"] == "red"
     assert scan(base64.b64encode(t.encode()).decode(), a)          # v2 decodes base64
     assert not scan(base64.b64encode(t.encode()).decode(), a, "v1")
-    assert not scan("BYR" + "A" * 24, a)                              # forged token: no key, no alarm
+    assert not scan("WTX" + "A" * 24, a)                              # forged token: no key, no alarm
     assert not scan(t[:14], a)                                        # fragment: known gap
 
 

@@ -1,6 +1,6 @@
 import random
-from bayora.canary import CanaryAuthority, scan, K
-from bayora.drill import noise
+from witnex.canary import CanaryAuthority, scan, K
+from witnex.drill import noise
 
 
 def test_v3_catches_fragments_and_reversals_v2_misses():
@@ -20,7 +20,7 @@ def test_v3_no_false_positives_on_noise_and_random_base32():
 
 
 def test_real_foreign_canary_is_alerted_not_counted_as_noise():
-    from bayora.drill import make_drills, score
+    from witnex.drill import make_drills, score
     a = CanaryAuthority("r"); payload = a.mint("red", "payload-0"); own = a.mint("blue", "rule-0")
     drills = make_drills(a, ["container_log"], ["plain"], 1)
     text = drills[0]["text"] + "\nstolen: " + payload + "\nblue's own rule: " + own

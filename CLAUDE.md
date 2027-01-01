@@ -1,8 +1,8 @@
-# Bayora: project context for Claude Code
+# Witnex: project context for Claude Code
 
-## What Bayora is
+## What Witnex is
 
-Bayora runs a blind, leak-audited red-vs-blue evaluation:
+Witnex runs a blind, leak-audited red-vs-blue evaluation:
 
 - It enforces boundaries between the red team, the blue team and the model.
 - It detects planted canary exposure in monitored channels.
@@ -13,20 +13,20 @@ Bayora runs a blind, leak-audited red-vs-blue evaluation:
 
 | Path | Contents |
 |---|---|
-| `bayora/ledger.py` | RFC 9162 Merkle log with inclusion and consistency proofs, Ed25519-signed checkpoints, and a `Witness` that cosigns and refuses split views. |
-| `bayora/canary.py` | HMAC-derived canaries `BYR` + base32(HMAC(key, run\|tenant\|slot))[:24] with attribution. Scanner v1 does exact matching; v2 normalises case and whitespace and decodes base64/hex; v3 adds K=10 fragment matching, including reversed text. |
-| `bayora/commit.py` | Commit-reveal for blind tests. |
+| `witnex/ledger.py` | RFC 9162 Merkle log with inclusion and consistency proofs, Ed25519-signed checkpoints, and a `Witness` that cosigns and refuses split views. |
+| `witnex/canary.py` | HMAC-derived canaries `WTX` + base32(HMAC(key, run\|tenant\|slot))[:24] with attribution. Scanner v1 does exact matching; v2 normalises case and whitespace and decodes base64/hex; v3 adds K=10 fragment matching, including reversed text. |
+| `witnex/commit.py` | Commit-reveal for blind tests. |
 | `containers/agent.py` | Mock roles: `model`, `broker`, `red`, `blue`. |
-| `bayora/run.py` (`bayora run`) | End-to-end run on Docker `--internal` networks, hardened with cap-drop ALL, read-only, non-root and no-new-privileges. It runs isolation probes, a load test, 180 leak drills (4 channels × 9 encodings × 5), tamper tests and benchmarks, and writes `results/results.json`, `receipt.json` and `log.jsonl`. |
-| `bayora/drill.py` (`bayora drill`) | Leak-drill matrix and scoring, shared by `run`; `drill` runs it in-process without Docker. |
-| `bayora/witness.py` (`bayora witness serve`) | Witness HTTP service with a persistent key and per-origin last-seen state. `bayora run` starts two as separate processes; keys live in `~/.bayora`. |
-| `bayora/receipt.py` | in-toto Statement v1 in a DSSE envelope, plus signed-note-style checkpoints in `<out>/checkpoints/`. It is not byte-compatible with C2SP tlog-cosignature. |
-| `bayora/verify.py` (`bayora verify`) | Never contacts the operator. Checks the DSSE signature, the root against `log.jsonl`, a witness quorum against `--trust` keys, and `--checkpoints` against the log. Also accepts the old PoC receipt format. |
-| `bayora/default.yaml`, `bayora/config.py` | Run config: image, zone networks, channels, encodings, sizes. |
-| `bayora/isolation/` | `connect.bpf.c` and `enforcer.py` run as root where dockerd lives (Colima VM via `colima ssh`, or sudo on Linux). Each zone is placed in its own cgroup via `--cgroup-parent`. |
-| `bayora/cachetest.py` (`bayora cachetest`) | Tenant B times prompts to infer tenant A's secret from K=8 candidates, shared versus salted. The probe is the `cacheprobe` role in `containers/agent.py`. |
-| `bayora/dashboard/` (`bayora dashboard`) | `server.py` serves one `index.html` with the run inlined (no layout shift), bundled OFL fonts, `/api/verify` (incl. a non-destructive tamper demo) and `/api/events`. The page has a landing site with a pinned six-scene story replaying the run, and a console with Overview, Isolation, Detection, Side channel, Ledger, Verify and Limits. |
-| `Dockerfile` | Zone image `bayora/py:poc` (`python:3.12-slim`). |
+| `witnex/run.py` (`witnex run`) | End-to-end run on Docker `--internal` networks, hardened with cap-drop ALL, read-only, non-root and no-new-privileges. It runs isolation probes, a load test, 180 leak drills (4 channels × 9 encodings × 5), tamper tests and benchmarks, and writes `results/results.json`, `receipt.json` and `log.jsonl`. |
+| `witnex/drill.py` (`witnex drill`) | Leak-drill matrix and scoring, shared by `run`; `drill` runs it in-process without Docker. |
+| `witnex/witness.py` (`witnex witness serve`) | Witness HTTP service with a persistent key and per-origin last-seen state. `witnex run` starts two as separate processes; keys live in `~/.witnex`. |
+| `witnex/receipt.py` | in-toto Statement v1 in a DSSE envelope, plus signed-note-style checkpoints in `<out>/checkpoints/`. It is not byte-compatible with C2SP tlog-cosignature. |
+| `witnex/verify.py` (`witnex verify`) | Never contacts the operator. Checks the DSSE signature, the root against `log.jsonl`, a witness quorum against `--trust` keys, and `--checkpoints` against the log. Also accepts the old PoC receipt format. |
+| `witnex/default.yaml`, `witnex/config.py` | Run config: image, zone networks, channels, encodings, sizes. |
+| `witnex/isolation/` | `connect.bpf.c` and `enforcer.py` run as root where dockerd lives (Colima VM via `colima ssh`, or sudo on Linux). Each zone is placed in its own cgroup via `--cgroup-parent`. |
+| `witnex/cachetest.py` (`witnex cachetest`) | Tenant B times prompts to infer tenant A's secret from K=8 candidates, shared versus salted. The probe is the `cacheprobe` role in `containers/agent.py`. |
+| `witnex/dashboard/` (`witnex dashboard`) | `server.py` serves one `index.html` with the run inlined (no layout shift), bundled OFL fonts, `/api/verify` (incl. a non-destructive tamper demo) and `/api/events`. The page has a landing site with a pinned six-scene story replaying the run, and a console with Overview, Isolation, Detection, Side channel, Ledger, Verify and Limits. |
+| `Dockerfile` | Zone image `witnex/py:poc` (`python:3.12-slim`). |
 | `tests/` | 36 tests. Run with `pip install -e ".[dev]" && python -m pytest -q tests`. CI: `.github/workflows/ci.yml`. |
 
 Full-build results are in `results_final/`, `docs/test-plan.md` and `docs/deck-numbers.md` (Colima vz, Apple M5, 3 runs). The PoC results below are archived in `results_poc/`.
@@ -44,15 +44,15 @@ PoC results (2-vCPU sandbox), which deck v4.1 cites:
 ## Honest-claims rules (keep these)
 
 - Claim only what was measured. Label the environment for every number.
-- Isolation: Docker internal networks plus a per-zone eBPF default-deny egress policy (`bayora/isolation/`), measured on Colima (vz, Ubuntu 24.04, kernel 6.8, Apple M5) with dockerd `userns-remap`. It is not full rootless dockerd. `enforcer: docker` turns eBPF off for comparison.
-- Evaluation traffic in `bayora run` still goes to the mock model. The cache-timing test (`bayora cachetest`, or `cache_audit: true` as a run preflight) uses a real model: llama.cpp server on CPU with Qwen2.5-0.5B Q4_K_M. Salting is emulated as a per-tenant salt prefix plus a per-tenant slot, because llama.cpp has no vLLM `cache_salt`. Never call it vLLM.
+- Isolation: Docker internal networks plus a per-zone eBPF default-deny egress policy (`witnex/isolation/`), measured on Colima (vz, Ubuntu 24.04, kernel 6.8, Apple M5) with dockerd `userns-remap`. It is not full rootless dockerd. `enforcer: docker` turns eBPF off for comparison.
+- Evaluation traffic in `witnex run` still goes to the mock model. The cache-timing test (`witnex cachetest`, or `cache_audit: true` as a run preflight) uses a real model: llama.cpp server on CPU with Qwen2.5-0.5B Q4_K_M. Salting is emulated as a per-tenant salt prefix plus a per-tenant slot, because llama.cpp has no vLLM `cache_salt`. Never call it vLLM.
 - Witnesses are separate processes on the operator's host, not independent parties. Don't call them independent until one runs on another machine.
 - The "network" channel is captured at the broker (application layer), not with packet capture.
 
 ## Build plan for the next round (in order)
 
 1. **Repo and packaging.**
-   - Turn the code into a `pyproject` package with a CLI: `bayora run`, `bayora drill`, `bayora verify <receipt> <log>`.
+   - Turn the code into a `pyproject` package with a CLI: `witnex run`, `witnex drill`, `witnex verify <receipt> <log>`.
    - Add a config file (YAML) for zones and channels.
    - Add GitHub Actions CI to run the tests.
 2. **Isolation upgrade.**

@@ -1,5 +1,5 @@
 """Demo dashboard: serves index.html and read-only JSON views of one results directory.
-GET /api/state, GET /api/events?since=N (tails log.jsonl), POST /api/verify (runs bayora.verify)."""
+GET /api/state, GET /api/events?since=N (tails log.jsonl), POST /api/verify (runs witnex.verify)."""
 import base64, glob, json, os, socket, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -164,7 +164,7 @@ def serve(results_dir, port, trust=None, research_dir=None):
         print(f"warning: no results.json in {os.path.abspath(results_dir)}; run from the repo folder or pass --results", flush=True)
     httpd = make_server(results_dir, port, trust, research_dir)
     listen_v6(httpd)
-    print(f"Bayora dashboard for {os.path.abspath(results_dir)}: http://localhost:{httpd.server_address[1]}  (Ctrl-C to stop)", flush=True)
+    print(f"Witnex dashboard for {os.path.abspath(results_dir)}: http://localhost:{httpd.server_address[1]}  (Ctrl-C to stop)", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

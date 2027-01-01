@@ -1,6 +1,6 @@
 import hashlib, json, os, shutil
 import pytest
-from bayora import research as rs
+from witnex import research as rs
 
 MANIFEST = {"claims": {"C1": "a claim"}, "sources": [
     {"id": "a", "title": "A", "url": "https://example.org/a", "kind": "docs", "read": "full", "supports": ["C1"]},

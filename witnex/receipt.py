@@ -4,7 +4,7 @@ The cosignature message is b'cosig\\n' + checkpoint body (ledger.Witness): signe
 import base64, json, os
 
 PAYLOAD_TYPE = "application/vnd.in-toto+json"
-PREDICATE_TYPE = "https://bayora.dev/receipt/v1"
+PREDICATE_TYPE = "https://github.com/bhaveshlakhmani25-ui/Witnex/receipt/v1"
 
 
 def pae(payload_type, body: bytes) -> bytes:
@@ -35,7 +35,7 @@ def build_receipt(op, final_cp, witnesses, cosigs, run_id, commitments, drills, 
     """witnesses: objects with .name/.pub_hex; cosigs: {name: cosig bytes} on final_cp."""
     statement = {
         "_type": "https://in-toto.io/Statement/v1",
-        "subject": [{"name": f"bayora-log:{op.origin}", "digest": {"sha256": final_cp["root"].hex()}}],   # RFC 9162 SHA-256 Merkle root
+        "subject": [{"name": f"witnex-log:{op.origin}", "digest": {"sha256": final_cp["root"].hex()}}],   # RFC 9162 SHA-256 Merkle root
         "predicateType": PREDICATE_TYPE,
         "predicate": {
             "run_id": run_id, "origin": op.origin, "log_size": final_cp["size"], "log_root": final_cp["root"].hex(),

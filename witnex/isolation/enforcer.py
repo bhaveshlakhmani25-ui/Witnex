@@ -1,4 +1,4 @@
-"""Runs as root next to dockerd (inside the Colima VM, or on a Linux host). Not imported by bayora.
+"""Runs as root next to dockerd (inside the Colima VM, or on a Linux host). Not imported by witnex.
 stdin line 1: JSON {"zones": {name: {"cgroup": path, "allow": [[ip, port], ...]}}, "out": blocked.jsonl path}.
 Attaches connect.bpf.c to every zone cgroup, prints READY, streams blocked attempts to `out`.
 Each later line {"allow": {name: [[ip, port], ...]}} adds allow entries and is answered with OK, so zones

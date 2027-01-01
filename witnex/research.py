@@ -1,5 +1,5 @@
-"""Research evidence: fetch the sources behind Bayora's claims with TinyFish, fingerprint each page, and seal the
-list in a Merkle log, so the research has a receipt like everything else Bayora produces.
+"""Research evidence: fetch the sources behind Witnex's claims with TinyFish, fingerprint each page, and seal the
+list in a Merkle log, so the research has a receipt like everything else Witnex produces.
 `collect` and `watch` call TinyFish and need TINYFISH_API_KEY (agent.tinyfish.ai/api-keys); `seal` and `verify` run offline."""
 import hashlib, json, os, time, urllib.error, urllib.request
 import yaml
@@ -10,7 +10,7 @@ from .witness import load_key, pub_hex
 
 FETCH_URL = "https://api.fetch.tinyfish.ai"
 MONITOR_URL = "https://agent.tinyfish.ai/v1/monitors"
-ORIGIN = "bayora.dev/research"
+ORIGIN = "witnex.dev/research"
 READ = ("full", "section", "abstract", "snippet", "searched")
 FIELDS = ("id", "title", "url", "kind", "read", "supports")
 
@@ -35,7 +35,7 @@ def load_manifest(path):
 
 def _call(url, key, body=None, timeout=120):
     req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), method="POST",
-                                 headers={"X-API-Key": key, "Content-Type": "application/json", "User-Agent": "bayora-research"})
+                                 headers={"X-API-Key": key, "Content-Type": "application/json", "User-Agent": "witnex-research"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r: return json.load(r)
     except urllib.error.HTTPError as e:
@@ -48,7 +48,7 @@ def collect(manifest, out, key, call=_call, now=time.time):
     src, got, errs = manifest["sources"], {}, {}
     for i in range(0, len(src), 10):
         r = call(FETCH_URL, key, {"urls": [s["url"] for s in src[i:i + 10]], "format": "markdown",
-                                  "purpose": "Collect the primary sources behind Bayora's research claims, to fingerprint each page"})
+                                  "purpose": "Collect the primary sources behind Witnex's research claims, to fingerprint each page"})
         for x in r.get("results") or []: got[x.get("url")] = x
         for e in r.get("errors") or []: errs[e.get("url")] = e.get("error") or e.get("code") or e.get("message") or "error"
     ts, rows = utc(now()), []

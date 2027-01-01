@@ -1,7 +1,7 @@
-"""Checks taken from the specifications Bayora follows (DSSE protocol, RFC 9162), not from our own code."""
+"""Checks taken from the specifications Witnex follows (DSSE protocol, RFC 9162), not from our own code."""
 import base64, json
-from bayora.receipt import pae
-from bayora.verify import verify, b64
+from witnex.receipt import pae
+from witnex.verify import verify, b64
 from test_receipt import setup_run
 
 

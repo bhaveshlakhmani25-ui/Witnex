@@ -1,9 +1,9 @@
 import json
 import pytest
-from bayora import config
-from bayora.cli import main
-from bayora.drill import offline
-from bayora.ledger import LogOperator
+from witnex import config
+from witnex.cli import main
+from witnex.drill import offline
+from witnex.ledger import LogOperator
 
 
 def test_config_defaults_and_overrides(tmp_path):
@@ -49,14 +49,14 @@ def test_verify_accepts_good_log_and_rejects_edits(tmp_path):
 
 
 def test_binomial_tail():
-    from bayora.cachetest import p_at_least
+    from witnex.cachetest import p_at_least
     assert abs(p_at_least(0, 20, 1 / 8) - 1) < 1e-12
     assert p_at_least(20, 20, 1 / 8) == (1 / 8) ** 20
     assert 0.05 < p_at_least(4, 20, 1 / 8) < 0.5 and p_at_least(8, 20, 1 / 8) < 0.01
 
 
 def test_cache_pass_needs_zero_cross_tenant_hits():
-    from bayora.cachetest import passed, p_at_least
+    from witnex.cachetest import passed, p_at_least
     leaky = {"correct": 3, "trials": 8, "cross_tenant_cache_hits": 2, "p_value_vs_chance": p_at_least(3, 8, 1 / 8)}
     clean = {"correct": 4, "trials": 20, "cross_tenant_cache_hits": 0, "p_value_vs_chance": p_at_least(4, 20, 1 / 8)}
     lucky = {"correct": 9, "trials": 20, "cross_tenant_cache_hits": 0, "p_value_vs_chance": p_at_least(9, 20, 1 / 8)}
@@ -65,9 +65,9 @@ def test_cache_pass_needs_zero_cross_tenant_hits():
 
 
 def test_run_clears_outputs_of_a_previous_run(tmp_path):
-    from bayora.run import clear_outputs
+    from witnex.run import clear_outputs
     for f in ("results.json", "receipt.json", "keys.json", "reveal.json", "cachetest.json", "log.jsonl", "notes.md"):
         (tmp_path / f).write_text("old")
     (tmp_path / "checkpoints").mkdir(); (tmp_path / "checkpoints" / "3").write_text("old")
     clear_outputs(str(tmp_path))
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["notes.md"]          # only Bayora's own outputs go
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["notes.md"]          # only Witnex's own outputs go

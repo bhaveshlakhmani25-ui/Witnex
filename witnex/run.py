@@ -1,4 +1,4 @@
-"""Bayora proof of concept: runs real Docker workloads and records every result in a
+"""Witnex proof of concept: runs real Docker workloads and records every result in a
 witness-cosigned Merkle log. Needs a running Docker daemon and the configured image.
 Writes <out>/results.json, <out>/receipt.json and <out>/log.jsonl (the raw log entries)."""
 import atexit, subprocess, json, os, sys, time, base64, shutil, statistics, random, platform
@@ -11,10 +11,10 @@ from . import isolation
 from .witness import load_key, pub_hex, RemoteWitness
 from .receipt import build_receipt, write_checkpoint
 
-# shortcut: container code is read from the source checkout, so `bayora run` needs an editable install; package it when images are built properly
+# shortcut: container code is read from the source checkout, so `witnex run` needs an editable install; package it when images are built properly
 CODE = Path(__file__).resolve().parents[1] / "containers"
 # under $HOME so Colima/Docker Desktop VMs see the same path (they share the home dir, not /tmp)
-HOME = os.environ.get("BAYORA_HOME", str(Path.home() / ".bayora"))   # operator + witness keys persist here across runs
+HOME = os.environ.get("WITNEX_HOME", str(Path.home() / ".witnex"))   # operator + witness keys persist here across runs
 WORK = os.path.join(HOME, "work")
 
 
@@ -31,7 +31,7 @@ OUTPUTS = ("results.json", "receipt.json", "keys.json", "reveal.json", "cachetes
 
 
 def clear_outputs(out):
-    """Remove an earlier run's outputs from `out` (only Bayora's own files), so a reused folder never mixes two runs."""
+    """Remove an earlier run's outputs from `out` (only Witnex's own files), so a reused folder never mixes two runs."""
     shutil.rmtree(f"{out}/checkpoints", ignore_errors=True)
     for f in OUTPUTS:
         if os.path.exists(f"{out}/{f}"): os.remove(f"{out}/{f}")
@@ -55,12 +55,12 @@ def main(cfg, out="results"):
     # ---------------- setup ----------------
     cleanup(Z); shutil.rmtree(WORK, ignore_errors=True)
     for d in ["red", "blue", "broker"]: os.makedirs(f"{WORK}/{d}"); os.chmod(f"{WORK}/{d}", 0o777)
-    op = LogOperator(f"bayora.dev/run/{RUN}", load_key(f"{HOME}/operator.key"))
+    op = LogOperator(f"witnex.dev/run/{RUN}", load_key(f"{HOME}/operator.key"))
     os.makedirs(out, exist_ok=True); clear_outputs(out)
     # witnesses are separate processes with their own persistent keys; config `witnesses` lists external ones instead
     urls, wprocs = list(cfg["witnesses"]), []
     for name in ([] if urls else ["witness-A", "witness-B"]):
-        p = subprocess.Popen([sys.executable, "-m", "bayora.cli", "witness", "serve", "--name", name, "--port", "0",
+        p = subprocess.Popen([sys.executable, "-m", "witnex.cli", "witness", "serve", "--name", name, "--port", "0",
                               "--state", f"{HOME}/{name}", "--operator-pubkey", pub_hex(op.key)], stdout=subprocess.PIPE, text=True)
         wprocs.append(p); urls.append(f"http://127.0.0.1:{p.stdout.readline().split()[1]}")
     atexit.register(lambda: [p.terminate() for p in wprocs])
@@ -166,7 +166,7 @@ def main(cfg, out="results"):
     for b in blocked: log("blocked_connect", **b)
     R["isolation"]["blocked_connects"] = len(blocked)
     R["noise_lines_scanned"] = cfg["noise_lines"]
-    # forged canaries: random BYR-strings in the noise never attribute (no key) -> part of FP count above
+    # forged canaries: random WTX-strings in the noise never attribute (no key) -> part of FP count above
     cp2 = checkpoint(cp1["size"])
 
     # 5. reveal + tamper tests
@@ -212,7 +212,7 @@ def main(cfg, out="results"):
     json.dump(R, open(f"{out}/results.json", "w"), indent=2, default=str)
     json.dump(receipt, open(f"{out}/receipt.json", "w"), indent=2)
     json.dump(keys, open(f"{out}/keys.json", "w"), indent=2)
-    # published after the run so anyone can check the blind commitments (bayora verify --reveal)
+    # published after the run so anyone can check the blind commitments (witnex verify --reveal)
     reveal = {t: {"nonce": n.hex(), "content": base64.b64encode(c.encode()).decode()} for t, n, c in (("red", n_red, payloads), ("blue", n_blue, rules))}
     json.dump(reveal, open(f"{out}/reveal.json", "w"), indent=2)
     logf.close()

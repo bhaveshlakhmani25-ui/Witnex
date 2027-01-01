@@ -1,12 +1,12 @@
 import json, threading
-from bayora.cli import main
-from bayora.ledger import LogOperator, MerkleLog, leaf_hash, checkpoint_body
-from bayora.receipt import build_receipt, write_checkpoint
-from bayora.witness import make_server, load_key, pub_hex, RemoteWitness
+from witnex.cli import main
+from witnex.ledger import LogOperator, MerkleLog, leaf_hash, checkpoint_body
+from witnex.receipt import build_receipt, write_checkpoint
+from witnex.witness import make_server, load_key, pub_hex, RemoteWitness
 
 
 def setup_run(tmp_path, tweak=lambda c: c):
-    op = LogOperator("bayora.dev/run/test", load_key(str(tmp_path / "operator.key")))
+    op = LogOperator("witnex.dev/run/test", load_key(str(tmp_path / "operator.key")))
     ws = []
     for name in ("witness-A", "witness-B"):
         httpd = make_server(name, 0, str(tmp_path / name), pub_hex(op.key))
@@ -79,7 +79,7 @@ def test_one_witness_listed_twice_does_not_meet_quorum(tmp_path):
 
 
 def test_reveal_matches_commitments_and_catches_changed_rules(tmp_path):
-    from bayora.commit import commit
+    from witnex.commit import commit
     import base64
     op, ws, cp, out = setup_run(tmp_path)
     red, blue = b"attack payloads", b"defensive rules"

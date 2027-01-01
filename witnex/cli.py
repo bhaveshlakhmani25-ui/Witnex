@@ -3,10 +3,10 @@ from . import config
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="bayora", description="Blind, leak-audited red-vs-blue evaluation.")
+    p = argparse.ArgumentParser(prog="witnex", description="Blind, leak-audited red-vs-blue evaluation.")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="full run on Docker: isolation probes, load, leak drills, tamper tests, receipt")
-    r.add_argument("-c", "--config", help="YAML config (defaults: bayora/default.yaml)")
+    r.add_argument("-c", "--config", help="YAML config (defaults: witnex/default.yaml)")
     r.add_argument("-o", "--out", default="results", help="output directory (default: results)")
     d = sub.add_parser("drill", help="leak drills in-process, no Docker: scanner recall and false positives")
     d.add_argument("-c", "--config")
@@ -26,7 +26,7 @@ def main(argv=None):
     rs = sub.add_parser("research", help="fetch the sources behind our claims with TinyFish, fingerprint them and seal the list")
     rs.add_argument("action", choices=["collect", "seal", "verify", "watch"])
     rs.add_argument("--manifest", default="research/sources.yaml"); rs.add_argument("--out", default="research")
-    rs.add_argument("--key", default="~/.bayora/research.key", help="operator key that signs the seal (created on first use)")
+    rs.add_argument("--key", default="~/.witnex/research.key", help="operator key that signs the seal (created on first use)")
     rs.add_argument("--trust", help="hex Ed25519 key to verify the seal against (default: the key in the seal)")
     rs.add_argument("--state", default="research/monitors.json", help="TinyFish monitors to run for `watch`")
     w = sub.add_parser("witness", help="run a witness service (on another machine for real independence)")

@@ -1,5 +1,5 @@
 import json, threading, urllib.error, urllib.request
-from bayora.dashboard.server import make_server, listen_v6
+from witnex.dashboard.server import make_server, listen_v6
 from test_receipt import setup_run
 
 
@@ -14,7 +14,7 @@ def test_dashboard_events_state_and_verify(tmp_path):
     base = f"http://127.0.0.1:{httpd.server_address[1]}"
     assert get(base, "/api/events?since=6")["total"] == 8 and len(get(base, "/api/events?since=6")["events"]) == 2
     st = get(base, "/api/state")
-    assert st["statement"]["predicateType"] == "https://bayora.dev/receipt/v1" and [c["size"] for c in st["checkpoints"]] == [5, 8]
+    assert st["statement"]["predicateType"] == "https://github.com/bhaveshlakhmani25-ui/Witnex/receipt/v1" and [c["size"] for c in st["checkpoints"]] == [5, 8]
     r0 = get(base, "/api/verify", b"")
     assert r0["ok"] is True and r0["pinned"] is False          # no --trust: consistent, but keys not pinned
     t = json.loads(urllib.request.urlopen(urllib.request.Request(base + "/api/verify", json.dumps({"tamper": 2}).encode()), timeout=5).read())
@@ -39,8 +39,8 @@ def test_dashboard_events_state_and_verify(tmp_path):
 
 
 def test_half_written_line_and_stray_checkpoint_file_do_not_break_the_page(tmp_path):
-    from bayora.dashboard.server import page, events
-    from bayora.verify import verify
+    from witnex.dashboard.server import page, events
+    from witnex.verify import verify
     *_, out = setup_run(tmp_path)
     full = events(str(out), 0)["total"]
     with open(out / "log.jsonl", "ab") as f: f.write(b'{"kind":"isolation_probe","probe":"red->bl')   # a run still writing
@@ -55,8 +55,8 @@ def test_half_written_line_and_stray_checkpoint_file_do_not_break_the_page(tmp_p
 
 
 def test_page_carries_the_exact_log_so_the_browser_can_recompute_the_root(tmp_path):
-    from bayora.dashboard.server import page
-    from bayora.ledger import MerkleLog, leaf_hash
+    from witnex.dashboard.server import page
+    from witnex.ledger import MerkleLog, leaf_hash
     *_, out = setup_run(tmp_path)
     with open(out / "log.jsonl", "ab") as f: f.write(b'{"kind":"half')     # an unfinished line is left out, as in events()
     boot = json.loads(page(str(out)).decode().split("window.__BOOT__ = ", 1)[1].split(";</script>", 1)[0])
@@ -65,7 +65,7 @@ def test_page_carries_the_exact_log_so_the_browser_can_recompute_the_root(tmp_pa
 
 
 def test_static_export_carries_run_keys_and_fonts(tmp_path):
-    from bayora.dashboard.server import export
+    from witnex.dashboard.server import export
     *_, out = setup_run(tmp_path)
     keys = tmp_path / "keys.json"; keys.write_text(json.dumps({"operator": "ab", "witnesses": {}, "quorum": 2}))
     export(str(out), str(tmp_path / "site"), str(keys))
@@ -77,8 +77,8 @@ def test_static_export_carries_run_keys_and_fonts(tmp_path):
 
 def test_research_folder_reaches_the_page_and_a_missing_one_does_not_break_it(tmp_path):
     import json, shutil
-    from bayora.dashboard.server import state, page, export
-    from bayora import research as rs
+    from witnex.dashboard.server import state, page, export
+    from witnex import research as rs
     *_, out = setup_run(tmp_path)
     assert state(str(out))["research"] is None and state(str(out), str(tmp_path / "nope"))["research"] is None
     rd = tmp_path / "research"; rd.mkdir()

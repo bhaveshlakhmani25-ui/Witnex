@@ -1,4 +1,4 @@
-// Default-deny egress for one Bayora zone: cgroup v2 sock_addr hooks (connect4/6, udp sendmsg4/6).
+// Default-deny egress for one Witnex zone: cgroup v2 sock_addr hooks (connect4/6, udp sendmsg4/6).
 // Compiled by bcc with -DZONE=<id>. Allowed: loopback inside the container netns, and (ip, port) pairs in `allow`.
 // Returning 0 makes connect()/sendmsg() fail with EPERM before any packet leaves the socket.
 #include <uapi/linux/bpf.h>

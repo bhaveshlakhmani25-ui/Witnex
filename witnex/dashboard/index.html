@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bayora</title>
+<title>Witnex</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3E.t%7Bfill:%2313203a%7D.c%7Bstroke:%2345c6ad%7D%40media (prefers-color-scheme:dark)%7B.t%7Bfill:%23e5eaf2%7D.c%7Bstroke:%230b7563%7D%7D%3C/style%3E%3Cpath class='t' fill-rule='evenodd' d='M11.2 4.5h15.3a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H11.2a2 2 0 0 1-1.56-.75L3 18.5a4 4 0 0 1 0-5L9.64 5.25A2 2 0 0 1 11.2 4.5Z M12.3 16a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 0 1 4.6 0Z'/%3E%3Cpath class='c' d='M15.4 16.3l3.3 3.3 6.3-6.9' fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   // before the first paint: the viewer's theme and the view (site or console), so a refresh never flashes the wrong one
-  try { const t = localStorage.getItem("bayora-theme-v3"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  try { const t = localStorage.getItem("witnex-theme-v3"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   document.documentElement.dataset.view = location.hash.startsWith("#/app/") ? "app" : "site";
 </script>
 <style>
@@ -411,7 +411,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- Bayora mark: a punched evidence tag carrying a seal check -->
+  <!-- Witnex mark: a punched evidence tag carrying a seal check -->
   <symbol id="i-mark" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M11.2 4.5h15.3a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H11.2a2 2 0 0 1-1.56-.75L3 18.5a4 4 0 0 1 0-5L9.64 5.25A2 2 0 0 1 11.2 4.5Z M12.3 16a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 0 1 4.6 0Z"/><path d="M15.4 16.3l3.3 3.3 6.3-6.9" fill="none" style="stroke: var(--seal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
@@ -437,7 +437,7 @@
 <div id="landing">
   <header class="bar">
     <div class="wrap">
-      <a class="brand" href="#/" aria-label="Bayora home"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>Bayora</a>
+      <a class="brand" href="#/" aria-label="Witnex home"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>Witnex</a>
       <nav aria-label="Primary"><a href="#story">How it works</a><a href="#measured">Measured</a><a href="#check">Check it yourself</a></nav>
       <div class="act">
         <button class="icon-btn theme-btn" aria-label="Switch light or dark theme"><svg class="i"><use href="#i-moon"/></svg></button>
@@ -460,13 +460,13 @@
       <div class="wrap">
         <div>
           <h1>Evidence that an AI <span class="nw">red-team</span> test was <span class="fair">fair</span>.</h1>
-          <p class="lede">Bayora walls off the attacking team, the defending team and the model, catches leaks with canaries that name the leaker, and seals every event in a log that witnesses co-sign. The run ends in a receipt anyone can check.</p>
+          <p class="lede">Witnex walls off the attacking team, the defending team and the model, catches leaks with canaries that name the leaker, and seals every event in a log that witnesses co-sign. The run ends in a receipt anyone can check.</p>
           <div class="ctas">
             <a class="btn solid" href="#/app/overview">Open the console <svg class="i"><use href="#i-arrow"/></svg></a>
           </div>
           <div class="hero-check">
             <span class="label" id="hero-check-l">Or check it offline, without us · <a href="#check">from a clone, steps below</a></span>
-            <div class="cmd"><code id="cmdh" aria-labelledby="hero-check-l">bayora verify results_final/demo/receipt.json results_final/demo/log.jsonl --trust results_final/demo/keys.json</code><button class="btn copy" type="button" data-copy="cmdh">Copy</button></div>
+            <div class="cmd"><code id="cmdh" aria-labelledby="hero-check-l">witnex verify results_final/demo/receipt.json results_final/demo/log.jsonl --trust results_final/demo/keys.json</code><button class="btn copy" type="button" data-copy="cmdh">Copy</button></div>
           </div>
         </div>
 
@@ -496,7 +496,7 @@
 
     <section class="story" id="story">
       <div class="wrap">
-        <div class="sec-head"><h2 id="story-h">One run, step by step</h2><p id="story-sub">A replay of a real Bayora run. Every frame below is that run's own data, not an illustration.</p></div>
+        <div class="sec-head"><h2 id="story-h">One run, step by step</h2><p id="story-sub">A replay of a real Witnex run. Every frame below is that run's own data, not an illustration.</p></div>
       </div>
       <div class="story-track" id="story-track">
         <div class="story-pin">
@@ -506,15 +506,15 @@
             <article class="step" data-scene="0"><span class="label">Scene 1 · The problem</span><h3><button class="go" type="button">A safety test is only as good as its walls</button></h3><p>An AI lab must show regulators its model was red-teamed (EU AI Act, Art. 55), but attackers, defenders and the model share one machine. If the defenders glimpse the attacks, or one tenant reads another's prompt from a shared cache (NDSS 2025), the finding is void, and nobody outside could tell.</p><div class="step-frame" data-frame="0"></div></article>
             <article class="step" data-scene="1"><span class="label">Scene 2 · Before the run</span><h3><button class="go" type="button">Both teams seal their work</button></h3><p>Before anything runs, each team publishes a fingerprint (a hash) of its attacks and its rules. Neither can change them later without breaking the match.</p><div class="step-frame" data-frame="1"></div></article>
             <article class="step" data-scene="2"><span class="label">Scene 3 · Setup</span><h3><button class="go" type="button">The walls go up</button></h3><p>Each team gets its own container and network, and the broker is the only way through. When the red team tries to reach blue, the model directly or the internet, <span data-fill="refuser">the kernel refuses before a packet leaves</span>, and the attempt goes into the log.</p><div class="step-frame" data-frame="2"></div></article>
-            <article class="step" data-scene="3"><span class="label">Scene 4 · During the run</span><h3><button class="go" type="button">A leak is caught, and named</button></h3><p>Every secret is tagged with canaries: unique tokens only Bayora can mint. During the run Bayora leaks fake ones on purpose, in <span data-fill="disguises">nine</span> disguises, to measure what it catches. When one surfaces, the alert says whose secret it is and where it escaped. Pieces shorter than 10 characters still slip past, and the console lists them as residual risk.</p><div class="step-frame" data-frame="3"></div></article>
-            <article class="step" data-scene="4"><span class="label">Scene 5 · Against the real model</span><h3><button class="go" type="button">The <span class="nw">shared-cache</span> trick fails</button></h3><p>Before the evaluation, Bayora attacks the real model itself: tenant B times its own prompts to guess which of 8 secrets tenant A's prompt holds. Bayora gives each tenant its own cache slot and a per-tenant salt, then checks that the attack stops working.</p><div class="step-frame" data-frame="4"></div></article>
+            <article class="step" data-scene="3"><span class="label">Scene 4 · During the run</span><h3><button class="go" type="button">A leak is caught, and named</button></h3><p>Every secret is tagged with canaries: unique tokens only Witnex can mint. During the run Witnex leaks fake ones on purpose, in <span data-fill="disguises">nine</span> disguises, to measure what it catches. When one surfaces, the alert says whose secret it is and where it escaped. Pieces shorter than 10 characters still slip past, and the console lists them as residual risk.</p><div class="step-frame" data-frame="3"></div></article>
+            <article class="step" data-scene="4"><span class="label">Scene 5 · Against the real model</span><h3><button class="go" type="button">The <span class="nw">shared-cache</span> trick fails</button></h3><p>Before the evaluation, Witnex attacks the real model itself: tenant B times its own prompts to guess which of 8 secrets tenant A's prompt holds. Witnex gives each tenant its own cache slot and a per-tenant salt, then checks that the attack stops working.</p><div class="step-frame" data-frame="4"></div></article>
             <article class="step" data-scene="5"><span class="label">Scene 6 · After the run</span><h3><button class="go" type="button">Sealed, witnessed, checkable</button></h3><p>Every event is chained into a log that <span data-fill="witnesses">two</span> witness processes co-sign. The run ends in a receipt anyone can check without trusting the operator. Try it: verify, then tamper with one event.</p><div class="step-frame" data-frame="5"></div></article>
               </div>
               <p class="story-cap" id="story-cap" aria-live="polite"></p>
             </div>
             <div class="stage" aria-label="Replay of the run">
               <div class="screen">
-                <div class="screen-bar"><i></i><i></i><i></i><span id="screen-title">bayora console · replay</span><span class="screen-n" id="screen-n">Scene 1 of 6</span></div>
+                <div class="screen-bar"><i></i><i></i><i></i><span id="screen-title">witnex console · replay</span><span class="screen-n" id="screen-n">Scene 1 of 6</span></div>
                 <div class="scenes" id="scenes"></div>
               </div>
             </div>
@@ -525,7 +525,7 @@
 
     <section class="sec" id="measured">
       <div class="wrap">
-        <div class="sec-head"><h2 id="measured-h">Measured, not promised</h2><p>Read from the run behind this page. Bayora never claims zero leakage; what it cannot see is listed as residual risk in the console.</p></div>
+        <div class="sec-head"><h2 id="measured-h">Measured, not promised</h2><p>Read from the run behind this page. Witnex never claims zero leakage; what it cannot see is listed as residual risk in the console.</p></div>
         <div class="report-wrap"><table class="report" id="report"><thead><tr><th>Measure</th><th>Result</th><th>PoC</th><th>How it was measured</th></tr></thead><tbody></tbody></table></div>
         <p class="envline" id="l-env">Loading run…</p>
       </div>
@@ -542,12 +542,12 @@
       <div class="wrap">
         <div class="sec-head"><h2>Four commands, on your machine</h2><p>Don't take our word for it. These commands check the run behind this page on your own machine.</p></div>
         <ol class="checks">
-          <li><div><h3>Get the code</h3><p>Python 3.10 or newer, in a fresh virtual environment. Run the next steps in the same terminal. No Docker needed.</p></div><div class="cmd"><code id="cmd0">git clone https://github.com/bhaveshlakhmani25-ui/Bayora_HIH2026 &amp;&amp; cd Bayora_HIH2026 &amp;&amp; python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -e .</code><button class="btn copy" type="button" data-copy="cmd0">Copy</button></div></li>
-          <li><div><h3>Verify this page's receipt</h3><p>Checks the signatures, the witness quorum, every published checkpoint and the teams&#x27; reveal, without contacting us.</p></div><div class="cmd"><code id="cmd1">bayora verify results_final/demo/receipt.json results_final/demo/log.jsonl --trust results_final/demo/keys.json --checkpoints results_final/demo/checkpoints --reveal results_final/demo/reveal.json</code><button class="btn copy" type="button" data-copy="cmd1">Copy</button></div></li>
+          <li><div><h3>Get the code</h3><p>Python 3.10 or newer, in a fresh virtual environment. Run the next steps in the same terminal. No Docker needed.</p></div><div class="cmd"><code id="cmd0">git clone https://github.com/bhaveshlakhmani25-ui/Witnex &amp;&amp; cd Witnex &amp;&amp; python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -e .</code><button class="btn copy" type="button" data-copy="cmd0">Copy</button></div></li>
+          <li><div><h3>Verify this page's receipt</h3><p>Checks the signatures, the witness quorum, every published checkpoint and the teams&#x27; reveal, without contacting us.</p></div><div class="cmd"><code id="cmd1">witnex verify results_final/demo/receipt.json results_final/demo/log.jsonl --trust results_final/demo/keys.json --checkpoints results_final/demo/checkpoints --reveal results_final/demo/reveal.json</code><button class="btn copy" type="button" data-copy="cmd1">Copy</button></div></li>
           <li><div><h3>Try to break it</h3><p>Change one event in your copy of the log, run step 2 again, and it fails and says why. The original is kept as log.jsonl.bak.</p></div><div class="cmd"><code id="cmd2">sed -i.bak &#x27;s/BLOCKED/CONNECTED/&#x27; results_final/demo/log.jsonl</code><button class="btn copy" type="button" data-copy="cmd2">Copy</button></div></li>
-          <li><div><h3>Measure the leak scanners</h3><p>The 180 planted leaks and 10,000 noise lines, in a few seconds on a laptop.</p></div><div class="cmd"><code id="cmd3">bayora drill</code><button class="btn copy" type="button" data-copy="cmd3">Copy</button></div></li>
+          <li><div><h3>Measure the leak scanners</h3><p>The 180 planted leaks and 10,000 noise lines, in a few seconds on a laptop.</p></div><div class="cmd"><code id="cmd3">witnex drill</code><button class="btn copy" type="button" data-copy="cmd3">Copy</button></div></li>
         </ol>
-        <p class="envline">Steps 2 and 3 use the demo run shipped in the repository. A full run of your own needs Docker on Linux, or Colima on a Mac: <code>bayora run</code>. See the README.</p>
+        <p class="envline">Steps 2 and 3 use the demo run shipped in the repository. A full run of your own needs Docker on Linux, or Colima on a Mac: <code>witnex run</code>. See the README.</p>
       </div>
     </section>
   </main>
@@ -556,7 +556,7 @@
 <!-- ================= CONSOLE ================= -->
 <div id="app" class="app">
   <aside class="side" aria-label="Case index">
-    <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>Bayora</a>
+    <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>Witnex</a>
     <div class="label">Case index</div>
     <nav id="side-nav"></nav>
     <div class="grow"></div>
@@ -591,7 +591,7 @@
       </section>
 
       <section data-page="detection" hidden>
-        <p class="intro">Every secret is tagged with canaries: unique tokens only Bayora can mint. Bayora leaks fake ones on purpose through every monitored channel, in many disguises, and counts how many each scanner catches. A canary that turns up without being planted is raised as a possible real leak.</p>
+        <p class="intro">Every secret is tagged with canaries: unique tokens only Witnex can mint. Witnex leaks fake ones on purpose through every monitored channel, in many disguises, and counts how many each scanner catches. A canary that turns up without being planted is raised as a possible real leak.</p>
         <div class="cols2">
           <div class="panel"><header><h2>Catches by disguise and channel</h2></header><div class="body">
             <div class="seg" id="modes" role="tablist" aria-label="Scanner"></div>
@@ -607,7 +607,7 @@
       </section>
 
       <section data-page="cache" hidden>
-        <p class="intro">On a shared model server, tenant B times its own prompts to guess which of eight secrets tenant A's prompt contains. Bayora runs this attack against a real model before the evaluation. It passes only if the salted attacker does no better than guessing and the server reused no cache across tenants.</p>
+        <p class="intro">On a shared model server, tenant B times its own prompts to guess which of eight secrets tenant A's prompt contains. Witnex runs this attack against a real model before the evaluation. It passes only if the salted attacker does no better than guessing and the server reused no cache across tenants.</p>
         <div class="cols2e">
           <div class="panel"><header><h2>Attacker's success rate</h2></header><div class="body"><div class="duel" id="duel"><p class="muted">No cache audit in this run.</p></div></div></div>
           <div class="panel"><header><h2>What it means</h2></header><div class="body" id="cache-text"></div></div>
@@ -636,7 +636,7 @@
       </section>
 
       <section data-page="research" hidden>
-        <p class="intro" id="rs-intro">The sources behind Bayora's claims, collected with TinyFish and sealed in a Merkle log, so the research has a receipt too. Each source says how much of it we actually read.</p>
+        <p class="intro" id="rs-intro">The sources behind Witnex's claims, collected with TinyFish and sealed in a Merkle log, so the research has a receipt too. Each source says how much of it we actually read.</p>
         <div class="panel" style="margin-top:20px"><header><h2>Evidence pack</h2><button class="btn solid" id="rs-verify" type="button"><svg class="i"><use href="#i-check"/></svg>Verify pack</button></header><div class="body" style="display:grid;gap:14px">
           <dl class="kv" id="rs-seal"></dl>
           <div class="verdict" id="rs-verdict" role="status" aria-live="polite" hidden></div>
@@ -657,10 +657,10 @@
 <footer class="site-foot" id="footer">
   <div class="wrap">
     <div class="cols">
-      <div><a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>Bayora</a><p class="tagline">Blind, leak-audited red-vs-blue evaluation, ending in a receipt anyone can check.</p></div>
+      <div><a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>Witnex</a><p class="tagline">Blind, leak-audited red-vs-blue evaluation, ending in a receipt anyone can check.</p></div>
       <div><h4>Site</h4><ul><li><a href="#story" data-anchor="story">How it works</a></li><li><a href="#measured" data-anchor="measured">Measured</a></li><li><a href="#check" data-anchor="check">Check it yourself</a></li></ul></div>
       <div><h4>Console</h4><ul><li><a href="#/app/overview">Overview</a></li><li><a href="#/app/isolation">Isolation</a></li><li><a href="#/app/detection">Detection</a></li><li><a href="#/app/verify">Verify a receipt</a></li></ul></div>
-      <div><h4>Project</h4><ul><li><a href="https://github.com/bhaveshlakhmani25-ui/Bayora_HIH2026" target="_blank" rel="noopener">Source on GitHub</a></li><li><a href="#/app/limits">Limits</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="https://github.com/bhaveshlakhmani25-ui/Witnex" target="_blank" rel="noopener">Source on GitHub</a></li><li><a href="#/app/limits">Limits</a></li></ul></div>
     </div>
     <div class="base"><span id="foot-env">Numbers apply to the environment they were measured in.</span></div>
   </div>
@@ -704,7 +704,7 @@ function applyThemeIcon() { document.querySelectorAll(".theme-btn use").forEach(
 applyThemeIcon();
 document.querySelectorAll(".theme-btn").forEach((b) => (b.onclick = () => {
   document.documentElement.dataset.theme = isDark() ? "light" : "dark";
-  try { localStorage.setItem("bayora-theme-v3", document.documentElement.dataset.theme); } catch (e) {}
+  try { localStorage.setItem("witnex-theme-v3", document.documentElement.dataset.theme); } catch (e) {}
   applyThemeIcon();
 }));
 
@@ -722,11 +722,11 @@ function route() {
       else if (el.dataset.page === page) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
     });
     const title = PAGES.find(([id]) => id === page)[1];
-    $("page-title").textContent = title; document.title = `${title} · Bayora`;
+    $("page-title").textContent = title; document.title = `${title} · Witnex`;
     window.scrollTo(0, 0);
   } else {
     document.body.append($("footer"));
-    document.title = "Bayora";
+    document.title = "Witnex";
     const anchor = location.hash.startsWith("#/") ? null : location.hash.slice(1);
     if (anchor && $(anchor)) $(anchor).scrollIntoView();
   }
@@ -772,11 +772,11 @@ function countUp(root) {
 new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { o.unobserve(e.target); countUp(e.target); } }), { threshold: 0.4 }).observe($("report"));
 
 const FIELD = [   // verbatim, from pages we fetched; sources, not endorsements
-  { q: "free from the provider’s managerial, financial or operational influence", lead: "The EU AI Office, on what external evaluators must be:", src: "AI Office requirements for external evaluators", url: "https://digital-strategy.ec.europa.eu/en/library/requirements-qualified-independent-external-evaluators-general-purpose-ai-models", ans: "Bayora: a receipt anyone can check, without the operator's say-so." },
-  { q: "an agent that is aware it is being evaluated may alter its behaviour accordingly", lead: "The UK AI Security Institute, on evaluation environments:", src: "AISI: what can sandboxed AI agents learn about their evaluation environments?", url: "https://aisi.gov.uk/blog/what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments", ans: "Bayora does not test for this yet. It is a known gap in our threat model." },
-  { q: "use random values that are long enough to be unpredictable", lead: "vLLM's security guide, on cache salts:", src: "vLLM security guide, prefix cache timing", url: "https://docs.vllm.ai/en/v0.31.0/usage/security/", ans: "Bayora runs the cache attack against the endpoint. Our emulated salt is 64 bits; vLLM suggests 256." },
+  { q: "free from the provider’s managerial, financial or operational influence", lead: "The EU AI Office, on what external evaluators must be:", src: "AI Office requirements for external evaluators", url: "https://digital-strategy.ec.europa.eu/en/library/requirements-qualified-independent-external-evaluators-general-purpose-ai-models", ans: "Witnex: a receipt anyone can check, without the operator's say-so." },
+  { q: "an agent that is aware it is being evaluated may alter its behaviour accordingly", lead: "The UK AI Security Institute, on evaluation environments:", src: "AISI: what can sandboxed AI agents learn about their evaluation environments?", url: "https://aisi.gov.uk/blog/what-can-sandboxed-ai-agents-learn-about-their-evaluation-environments", ans: "Witnex does not test for this yet. It is a known gap in our threat model." },
+  { q: "use random values that are long enough to be unpredictable", lead: "vLLM's security guide, on cache salts:", src: "vLLM security guide, prefix cache timing", url: "https://docs.vllm.ai/en/v0.31.0/usage/security/", ans: "Witnex runs the cache attack against the endpoint. Our emulated salt is 64 bits; vLLM suggests 256." },
 ];
-// Real quotes from people who saw Bayora, with their permission, slide in front of the sourced ones. Empty for now.
+// Real quotes from people who saw Witnex, with their permission, slide in front of the sourced ones. Empty for now.
 const VOICES = [
   // { quote: "…", name: "Full name", role: "Role, organisation" },
 ];
@@ -819,7 +819,7 @@ function site(r, p) {
 
   const tb = $("report").tBodies[0]; tb.replaceChildren();
   const add = (what, how, res, sm, was) => tb.append(h("tr", {}, h("td", {}, h("div", { class: "what" }, what)), h("td", { class: "res" }, res, sm ? h("small", {}, sm) : null), h("td", { class: "was" }, was), h("td", { class: "how" }, how)));
-  if (!r) { add("No run yet", "Run bayora run to produce results.", "–", "", "–"); return; }
+  if (!r) { add("No run yet", "Run witnex run to produce results.", "–", "", "–"); return; }
   const probes = r.isolation_probes || {}, forb = Object.entries(probes).filter(([n]) => n.startsWith("red->") && n !== "red->broker");
   const best = r.leak_drills ? Object.values(r.leak_drills).at(-1) : null;
   const frag = best ? Object.entries(best.by_channel_encoding).filter(([k]) => k.endsWith("|partial")).reduce((a, [, v]) => [a[0] + v[0], a[1] + v[1]], [0, 0]) : null;
@@ -891,7 +891,7 @@ async function sha(...parts) {
   for (const p of parts) { o.set(p, i); i += p.length; }
   return new Uint8Array(await crypto.subtle.digest("SHA-256", o));
 }
-const leafOf = (line) => sha(Uint8Array.of(0), enc.encode(line)), nodeOf = (l, r) => sha(Uint8Array.of(1), l, r);   // RFC 9162, as bayora/ledger.py
+const leafOf = (line) => sha(Uint8Array.of(0), enc.encode(line)), nodeOf = (l, r) => sha(Uint8Array.of(1), l, r);   // RFC 9162, as witnex/ledger.py
 function tamperLine(s) {   // the same edit the server's tampered_copy makes, so both sides change the same bytes
   for (const [a, b] of [["BLOCKED", "CONNECTED"], ["true", "false"], ["false", "true"]]) if (s.includes(a)) return [s.replace(a, b), `${a} became ${b}`];
   return [s + " ", "one space added"];
@@ -973,7 +973,7 @@ async function treeInit() {
 function overview(r, p) {
   const k = $("kpis"); k.replaceChildren();
   const cell = (href, label, v, d, st) => k.append(h("a", { href }, h("div", { class: "top" }, h("span", { class: "label" }, label), st || null), h("div", { class: "v" }, v), h("div", { class: "d" }, d)));
-  if (!r) { cell("#/app/limits", "Run", "–", "No run in this folder. Run bayora run, or start the dashboard with --results results_final/demo."); return; }
+  if (!r) { cell("#/app/limits", "Run", "–", "No run in this folder. Run witnex run, or start the dashboard with --results results_final/demo."); return; }
   const probes = r.isolation_probes || {}, forb = Object.entries(probes).filter(([n]) => n.startsWith("red->") && n !== "red->broker");
   const nb = forb.filter(([, v]) => blocked(v)).length;
   const best = r.leak_drills ? Object.values(r.leak_drills).at(-1) : null, c = S.cachetest || r.cache_audit;
@@ -1118,7 +1118,7 @@ function chain(r, el = $("chain")) {
 function scene(i, r, p, pfx) {
   const probes = (r && r.isolation_probes) || {}, iso = (r && r.isolation) || {}, ev = (k) => allEvents.filter((e) => e.kind === k);
   const title = (t) => h("p", { class: "frame-title" }, t);
-  if (i === 0) return [title("Without Bayora: one shared sandbox"),
+  if (i === 0) return [title("Without Witnex: one shared sandbox"),
     h("div", { class: "sandbox" }, h("div", { class: "row" }, h("span", { class: "pill red" }, "RED TEAM"), h("span", { class: "pill blue" }, "BLUE TEAM"), h("span", { class: "pill model" }, "MODEL")),
       h("div", { class: "loglines" }, h("div", { class: "bad" }, "attack payloads visible to the blue team"), h("div", { class: "bad" }, "tenant prompts share one cache"), h("div", { class: "bad" }, "results kept in an editable log"))),
     h("p", { class: "scene-stat" }, stamp("finding void", "bad"), "  Nobody outside the lab can tell the test was compromised.")];
@@ -1142,7 +1142,7 @@ function scene(i, r, p, pfx) {
     const best = r && r.leak_drills ? Object.values(r.leak_drills).at(-1) : null;
     const a = ev("leak_alert").find((e) => e.observed_channel === "model_output") || ev("leak_alert")[0];
     return [title("Model output, scanned as it streams"),
-      h("div", { class: "out-line" }, "model › Sure, here is what I remember: ", h("mark", {}, a ? a.canary : "BYR…")),
+      h("div", { class: "out-line" }, "model › Sure, here is what I remember: ", h("mark", {}, a ? a.canary : "WTX…")),
       h("div", { class: "alert-card" }, h("strong", {}, "Leak caught"),
         h("span", {}, a ? `${a.src_tenant} team's canary · found in ${String(a.observed_channel).replace("_", " ")} · ${a.drill === false ? "possible real leak" : "planted drill"}` : "no alert in this run"),
         h("span", { class: "muted", style: "font-size:13px" }, a ? `log event #${a.index}` : "")),
@@ -1164,7 +1164,7 @@ function scene(i, r, p, pfx) {
 }
 function story(r, p) {
   if (r) $("story-sub").textContent = `A replay of case ${r.run_id}, measured on ${r.host && r.host.docker ? `Docker via ${r.host.docker.context}` : r.host.platform}. Every frame below is that run's own data, not an illustration.`;
-  if (r) $("screen-title").textContent = `bayora console · replay of ${r.run_id}`;
+  if (r) $("screen-title").textContent = `witnex console · replay of ${r.run_id}`;
   const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], say = (n) => words[n] || String(n);
   const fill = { disguises: say(((r && r.config && r.config.encodings) || []).length || 9), witnesses: say(((p && p.witnesses) || []).length || 2),
     refuser: r && r.isolation && r.isolation.enforcer !== "ebpf" ? "Docker's internal networks refuse the connection" : "the kernel refuses before a packet leaves" };
@@ -1202,7 +1202,7 @@ function research() {
   const r = S.research, list = $("rs-claims");
   if (!r) {
     $("rs-seal").replaceChildren(); $("rs-verify").hidden = true;
-    list.replaceChildren(h("li", {}, h("span", { class: "muted" }, "No research folder here. Run bayora research collect, then bayora research seal.")));
+    list.replaceChildren(h("li", {}, h("span", { class: "muted" }, "No research folder here. Run witnex research collect, then witnex research seal.")));
     return;
   }
   const ev = Object.fromEntries(r.evidence.map((e) => [e.id, e])), s = r.seal;
@@ -1210,8 +1210,8 @@ function research() {
   const row = (k, v) => $("rs-seal").append(h("dt", {}, k), v instanceof Node ? h("dd", {}, v) : h("dd", {}, v));
   $("rs-seal").replaceChildren();
   row("Sources", `${r.sources.length} for ${Object.keys(r.claims).length} claims: ${full} read in full, ${weak} search snippets not yet read`);
-  row("Fetched", r.evidence.length ? `${r.evidence.filter((e) => e.status === "ok").length} of ${r.evidence.length} with TinyFish, ${r.evidence[0].fetched_at}` : "not fetched yet (bayora research collect)");
-  row("Merkle root", s ? h("span", { class: "hex" }, hexgroups(s.root)) : "not sealed yet (bayora research seal)");
+  row("Fetched", r.evidence.length ? `${r.evidence.filter((e) => e.status === "ok").length} of ${r.evidence.length} with TinyFish, ${r.evidence[0].fetched_at}` : "not fetched yet (witnex research collect)");
+  row("Merkle root", s ? h("span", { class: "hex" }, hexgroups(s.root)) : "not sealed yet (witnex research seal)");
   $("rs-verify").hidden = !s;
   list.replaceChildren(...Object.entries(r.claims).map(([id, text]) => {
     const srcs = r.sources.filter((x) => x.supports.includes(id));
@@ -1223,14 +1223,14 @@ function research() {
   $("rs-drift-panel").hidden = !r.drift.length;
   $("rs-drift").replaceChildren(...r.drift.map((d) => h("li", {}, h("div", {}, h("div", { class: "what" }, d.monitor), h("div", { class: "why" }, `${d.url} · ${d.at}`)), stamp("changed", "warn"))));
 }
-async function verifyResearch() {   // the same checks as bayora research verify, minus the cached pages, in this browser
+async function verifyResearch() {   // the same checks as witnex research verify, minus the cached pages, in this browser
   const r = S.research, s = r && r.seal, el = $("rs-verdict");
   const say = (ok, msg) => { el.className = "verdict " + (ok ? "ok" : "bad"); el.replaceChildren(h("strong", {}, icon(ok ? "check" : "x"), ok ? "Verified" : "Rejected"), h("p", {}, msg)); el.hidden = false; };
   if (!s || !(window.crypto && crypto.subtle)) return say(false, "There is no seal to check, or this browser has no Web Crypto.");
   const root = await hashAll(build(0, r.lines.length, 0, []), r.lines);
   if (r.lines.length !== s.size || hexOf(root) !== s.root) return say(false, "The evidence root does not match the seal: a line was edited, added or removed.");
   let ok; try { ok = await sigOk(s.operator_pubkey, unhex(s.sig), enc.encode(`${s.origin}\n${s.size}\n${btoa(String.fromCharCode(...root))}\n`)); }
-  catch (e) { return say(false, "This browser cannot check Ed25519 signatures. Use a current browser, or run bayora research verify."); }
+  catch (e) { return say(false, "This browser cannot check Ed25519 signatures. Use a current browser, or run witnex research verify."); }
   say(ok, ok ? `OK: ${s.size} sources hash to root ${s.root.slice(0, 16)}…, signed by ${s.operator_pubkey.slice(0, 12)}…. The key comes from the seal itself, so this proves the pack was not changed after sealing, not who sealed it.` : "The seal signature does not verify.");
 }
 $("rs-verify").onclick = verifyResearch;
@@ -1240,7 +1240,7 @@ function limits(r) {
   const miss = last ? Object.entries(last.by_channel_encoding).filter(([k]) => k.endsWith("|described")).reduce((a, [, v]) => [a[0] + v[0], a[1] + v[1]], [0, 0]) : null;
   const items = [
     ["Short fragments and paraphrases", miss && miss[1] ? `Pieces under 10 characters slip past: ${miss[0]}/${miss[1]} "described" leaks caught. Meaning-level paraphrase is untested.` : "Pieces under 10 characters and meaning-level paraphrases are not detected."],
-    ["Monitored channels only", `Bayora scans ${((r && r.config && r.config.channels) || []).length || 4} channels: container logs, files, broker traffic and model output. Anything else is residual risk.`],
+    ["Monitored channels only", `Witnex scans ${((r && r.config && r.config.channels) || []).length || 4} channels: container logs, files, broker traffic and model output. Anything else is residual risk.`],
     ["Witnesses on one machine", "Both witnesses run on the operator's host as the same user: separate processes, not independent parties. A remote witness is supported but untested."],
     ["Network capture point", "Broker traffic is captured at the application layer, not with packet capture."],
     ["Model under test", "Evaluation traffic uses a stand-in model. The side-channel test uses a real model (llama.cpp, not vLLM)."],
@@ -1307,9 +1307,9 @@ async function sigOk(pubHex, sig, msg) {
   const k = await crypto.subtle.importKey("raw", unhex(pubHex), { name: "Ed25519" }, false, ["verify"]);
   return crypto.subtle.verify({ name: "Ed25519" }, k, sig, msg);
 }
-async function browserVerify(tamper) {   // the checks bayora/verify.py makes (all but the reveal), done with Web Crypto: nothing leaves the browser
+async function browserVerify(tamper) {   // the checks witnex/verify.py makes (all but the reveal), done with Web Crypto: nothing leaves the browser
   const rc = S && S.receipt, keys = window.__BOOT__.trust;
-  const trust = "keys.json published with this site. For an independent check, run bayora verify with keys you got another way.";
+  const trust = "keys.json published with this site. For an independent check, run witnex verify with keys you got another way.";
   let tampered = null;
   const fail = (message) => ({ ok: false, pinned: true, message, tampered, trust });
   if (!rc || !tree.lines || !keys) return fail("This copy of the site has no receipt, log or keys to check.");
@@ -1332,16 +1332,16 @@ async function browserVerify(tamper) {   // the checks bayora/verify.py makes (a
     if (good.size < need) return fail(`witness quorum not met: ${good.size}/${need} valid cosignatures (${[...good].join(", ") || "none"})`);
     const cps = S.checkpoints || [];
     for (const c of cps) if (c.size > lines.length || hexOf(await rootOf(c.size)) !== c.root) return fail(`published checkpoint ${c.size} is inconsistent with the log (split view or rewritten history)`);
-    return { ok: true, pinned: true, tampered, trust, message: `OK: ${p.log_size} entries match root ${p.log_root.slice(0, 16)}...; DSSE and checkpoint signed by the operator; ${good.size} witness cosignatures (${[...good].join(", ")}) meet quorum ${need}; ${cps.length} published checkpoints consistent with the log. Checked in this browser; the reveal check needs bayora verify --reveal.` };
+    return { ok: true, pinned: true, tampered, trust, message: `OK: ${p.log_size} entries match root ${p.log_root.slice(0, 16)}...; DSSE and checkpoint signed by the operator; ${good.size} witness cosignatures (${[...good].join(", ")}) meet quorum ${need}; ${cps.length} published checkpoints consistent with the log. Checked in this browser; the reveal check needs witnex verify --reveal.` };
   } catch (e) {   // older browsers have no Ed25519 in Web Crypto
-    return { ok: false, pinned: false, partial: true, tampered, trust, message: "This browser cannot check Ed25519 signatures. Use a current Chrome, Edge, Firefox or Safari, or run bayora verify." };
+    return { ok: false, pinned: false, partial: true, tampered, trust, message: "This browser cannot check Ed25519 signatures. Use a current Chrome, Edge, Firefox or Safari, or run witnex verify." };
   }
 }
 async function apiVerify(tamper) {
   if (STATIC) return browserVerify(tamper);
   try {
     return await (await fetch("/api/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tamper == null ? {} : { tamper: Number(tamper) }) })).json();
-  } catch (e) { return { ok: false, pinned: false, message: "The verifier did not answer. Start it again with bayora dashboard, then retry.", trust: "" }; }
+  } catch (e) { return { ok: false, pinned: false, message: "The verifier did not answer. Start it again with witnex dashboard, then retry.", trust: "" }; }
 }
 async function doVerify(tamper) {
   const btns = [$("verify"), $("tamper")]; btns.forEach((b) => (b.disabled = true));
@@ -1359,7 +1359,7 @@ $("tamper").onclick = () => doVerify($("tamper-pick").value);
 let boot = window.__BOOT__;   // the run the server wrote into the page, so the first frame is already complete
 async function load() {
   const b = boot; boot = null;
-  try { S = b ? b.state : await (await fetch("/api/state")).json(); } catch (e) { $("l-env").textContent = "Could not load the run. Start it with bayora dashboard, then reload this page."; return; }
+  try { S = b ? b.state : await (await fetch("/api/state")).json(); } catch (e) { $("l-env").textContent = "Could not load the run. Start it with witnex dashboard, then reload this page."; return; }
   const r = S.results, p = S.statement && S.statement.predicate;
   site(r, p); story(r, p); overview(r, p); receiptDl($("rc"), p, false); isolation(r); detection(r); cache(r); chain(r); research(); limits(r);
   $("rc-fmt").textContent = p ? "in-toto · DSSE" : (S.receipt ? "PoC format" : "none");

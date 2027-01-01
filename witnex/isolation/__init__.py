@@ -19,8 +19,8 @@ def root_cmd():
 def cgroup_parent(zone):
     """(docker --cgroup-parent value, path under /sys/fs/cgroup) for a zone, per the daemon's cgroup driver."""
     if _docker("info", "-f", "{{.CgroupDriver}}") == "systemd":
-        return f"bayora-{zone}.slice", f"/sys/fs/cgroup/bayora.slice/bayora-{zone}.slice"
-    return f"/bayora-{zone}", f"/sys/fs/cgroup/bayora-{zone}"
+        return f"witnex-{zone}.slice", f"/sys/fs/cgroup/witnex.slice/witnex-{zone}.slice"
+    return f"/witnex-{zone}", f"/sys/fs/cgroup/witnex-{zone}"
 
 
 def docker_mode():

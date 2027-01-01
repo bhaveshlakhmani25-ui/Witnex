@@ -109,7 +109,7 @@ def checkpoint_body(origin, size, root):
 
 
 class LogOperator:
-    def __init__(self, origin="bayora.poc/log", key=None):
+    def __init__(self, origin="witnex.poc/log", key=None):
         self.origin, self.log = origin, MerkleLog()
         self.key = key or Ed25519PrivateKey.generate()
         self.pub = self.key.public_key()

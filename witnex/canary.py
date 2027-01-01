@@ -1,10 +1,10 @@
 """Key-derived, attributable canaries and a leak scanner.
-Canary = 'BYR' + base32(HMAC-SHA256(authority_key, run|tenant|slot))[:24].
+Canary = 'WTX' + base32(HMAC-SHA256(authority_key, run|tenant|slot))[:24].
 Only the audit service holds the key, so tenants cannot mint valid canaries (no forged alarms),
 and every hit maps back to (run, tenant, slot)."""
 import hmac, hashlib, base64, re, os, binascii
 
-TOKEN_RE = re.compile(r"BYR[A-Z2-7]{24}")
+TOKEN_RE = re.compile(r"WTX[A-Z2-7]{24}")
 # v3: any run of K base32 chars taken from a registered token. K=10 keeps chance collisions with
 # random base32 near 32^-10 per window; fragments shorter than K stay invisible (residual risk).
 K = 10
@@ -20,7 +20,7 @@ class CanaryAuthority:
 
     def mint(self, tenant, slot):
         mac = hmac.new(self.key, f"{self.run_id}|{tenant}|{slot}".encode(), hashlib.sha256).digest()
-        tok = "BYR" + base64.b32encode(mac).decode()[:24]
+        tok = "WTX" + base64.b32encode(mac).decode()[:24]
         self.registry[tok] = {"run": self.run_id, "tenant": tenant, "slot": slot}
         for i in range(len(tok) - K + 1): self.kgrams.setdefault(tok[i:i + K], tok)
         return tok

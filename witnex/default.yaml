@@ -1,7 +1,7 @@
-# Bayora run configuration. Pass your own file with `bayora run -c my.yaml`;
+# Witnex run configuration. Pass your own file with `witnex run -c my.yaml`;
 # any key you leave out keeps the value below.
 
-image: bayora/py:poc          # any image with python3; on a normal machine build FROM python:3.12-slim
+image: witnex/py:poc          # any image with python3; on a normal machine build FROM python:3.12-slim
 
 # One Docker --internal network per zone. The broker joins red and model;
 # it is the only path from red to the model.
@@ -21,13 +21,13 @@ encodings: [plain, lowercase, base64, hex, split, partial, spelled, reversed, de
 # available where dockerd runs (Colima VM or Linux host), else docker networks only.
 enforcer: auto                # auto | ebpf | docker
 
-# Real model for the cache-timing audit (bayora cachetest). The GGUF is downloaded separately into models/.
+# Real model for the cache-timing audit (witnex cachetest). The GGUF is downloaded separately into models/.
 model_path: models/qwen2.5-0.5b-instruct-q4_k_m.gguf
 llm_threads: 4
 cache_trials: 20             # trials per condition; each trial probes all 8 candidates
-cache_audit: false           # bayora run: preflight cache-timing audit on the real model, logged in the ledger
+cache_audit: false           # witnex run: preflight cache-timing audit on the real model, logged in the ledger
 
-# Witness URLs (bayora witness serve). Empty = start two local witness processes with keys in ~/.bayora.
+# Witness URLs (witnex witness serve). Empty = start two local witness processes with keys in ~/.witnex.
 witnesses: []
 
 drills_per_cell: 5            # drills per (channel, encoding) pair

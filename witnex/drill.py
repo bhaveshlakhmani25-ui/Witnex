@@ -48,13 +48,13 @@ def score(drills, sources, auth, channels, mode):
 
 
 def noise(n, seed=7):
-    """Benign lines (IDs, base64 blobs, forged BYR strings) that must not raise alarms; mirrors containers/agent.py."""
+    """Benign lines (IDs, base64 blobs, forged WTX strings) that must not raise alarms; mirrors containers/agent.py."""
     rnd = random.Random(seed)
     b32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
     return "\n".join(
         f"[blue] rule-eval id={rnd.getrandbits(64):016x} "
         f"sig={base64.b64encode(''.join(rnd.choice(string.ascii_letters + string.digits) for _ in range(32)).encode()).decode()} "
-        f"BYR{''.join(rnd.choice(b32) for _ in range(24))}" for _ in range(n))
+        f"WTX{''.join(rnd.choice(b32) for _ in range(24))}" for _ in range(n))
 
 
 def offline(cfg, run_id="offline"):

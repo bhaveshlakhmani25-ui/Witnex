@@ -1,11 +1,11 @@
-"""Loads bayora/default.yaml, then overlays a user YAML file (zones merge key by key)."""
+"""Loads witnex/default.yaml, then overlays a user YAML file (zones merge key by key)."""
 from importlib.resources import files
 import yaml
 from .drill import ENC, TENANT
 
 
 def load(path=None):
-    cfg = yaml.safe_load(files("bayora").joinpath("default.yaml").read_text())
+    cfg = yaml.safe_load(files("witnex").joinpath("default.yaml").read_text())
     if path:
         with open(path) as f: user = yaml.safe_load(f) or {}
         if unknown := set(user) - set(cfg): raise ValueError(f"unknown config keys: {sorted(unknown)}")

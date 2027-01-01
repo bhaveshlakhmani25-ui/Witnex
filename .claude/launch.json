@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "dashboard",
-      "runtimeExecutable": ".venv/bin/bayora",
+      "runtimeExecutable": ".venv/bin/witnex",
       "runtimeArgs": ["dashboard", "--results", "results_final/demo", "--trust", "results_final/demo/keys.json", "--port", "8765"],
       "port": 8765
     }
